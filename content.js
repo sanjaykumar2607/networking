@@ -1257,3 +1257,121 @@ const labs=[
     "cmd": "Wireshark display filter: arp || icmp"
   }
 ]
+labs.push(...[
+  {
+    "id": "eigrp-fundamentals",
+    "title": "EIGRP Fundamentals and Routing Practice",
+    "category": "Routing",
+    "status": "practising",
+    "tools": [
+      "GNS3",
+      "Cisco IOS"
+    ],
+    "points": [
+      "Configured EIGRP processes and advertised networks",
+      "Verified neighbour relationships with show ip eigrp neighbors",
+      "Observed feasible distance and successor route selection",
+      "Practised route verification and basic troubleshooting"
+    ],
+    "outcome": "EIGRP neighbours and routes verified in the lab; practice continuing on advanced scenarios such as summarisation and variance.",
+    "objective": "Build EIGRP adjacencies and practise the fundamentals of Cisco’s advanced distance-vector routing protocol.",
+    "situation": "Two routers need to exchange routes when the topology changes."
+  },
+  {
+    "id": "stp-rstp-etherchannel",
+    "title": "STP/RSTP and EtherChannel Practice",
+    "category": "Switching",
+    "status": "practising",
+    "tools": [
+      "GNS3",
+      "Cisco IOS",
+      "LACP / PAgP"
+    ],
+    "points": [
+      "Built redundant L2 topologies and observed STP root bridge election",
+      "Modified bridge priorities to control root bridge placement",
+      "Simulated link failures and measured RSTP convergence time",
+      "Identified Designated, Root, and Blocked port roles across the topology",
+      "Compared STP vs RSTP convergence behavior under identical failure scenarios"
+    ],
+    "outcome": "Understood STP/RSTP loop prevention mechanisms, root bridge manipulation, and how to design loop-free switched networks with fast failover.",
+    "objective": "Build redundant Layer 2 topologies, observe Spanning Tree root bridge election, port role assignment, and measure RSTP convergence time during link failures.",
+    "situation": "Redundant switch links can create a loop."
+  },
+  {
+    "id": "dns-resolution",
+    "title": "DNS Resolution and Network Services Testing",
+    "category": "Network Services",
+    "status": "practising",
+    "tools": [
+      "GNS3",
+      "Wireshark"
+    ],
+    "points": [
+      "Configured DNS resolution in the lab",
+      "Captured DNS query and response traffic in Wireshark",
+      "Verified name-to-address resolution from clients",
+      "Practised network-service testing alongside DNS"
+    ],
+    "outcome": "Core DNS resolution verified with packet captures; practice continuing on further network-service tests.",
+    "objective": "Practise DNS name resolution and verify DNS traffic while testing network services in the lab.",
+    "situation": "A client can reach an IP address but cannot resolve a hostname."
+  },
+  {
+    "id": "nmap-discovery",
+    "title": "Nmap Host Discovery and Port Scanning Basics",
+    "category": "Troubleshooting & Packet Analysis",
+    "status": "completed",
+    "tools": [
+      "Nmap",
+      "Lab VMs"
+    ],
+    "points": [
+      "Reviewed my isolated lab inventory",
+      "Compared observed services with expected services"
+    ],
+    "outcome": "Documented the services visible inside the lab.",
+    "objective": "Document which services were expected on my own lab VMs.",
+    "situation": "My isolated virtual machines had different service configurations."
+  },
+  {
+    "id": "sysmon-event-viewer",
+    "title": "Windows Event Viewer and Sysmon Analysis",
+    "category": "Security Monitoring",
+    "status": "completed",
+    "tools": [
+      "Sysmon",
+      "Windows",
+      "Event Viewer"
+    ],
+    "points": [
+      "Collected Windows events in Event Viewer",
+      "Configured and reviewed Sysmon logging",
+      "Examined Security events 4624 and 4625",
+      "Practised reading process and network activity from Sysmon"
+    ],
+    "outcome": "Collected and analysed Windows event and Sysmon logs, including the key sign-in events 4624 and 4625.",
+    "objective": "Monitor Windows activity with Event Viewer and Sysmon, and review key security events.",
+    "situation": "Windows event records and Sysmon logs describe different aspects of host activity."
+  },
+  {
+    "id": "splunk-basic-searches",
+    "title": "Splunk Basic Searches and Security Log Review",
+    "category": "Security Monitoring",
+    "status": "practising",
+    "tools": [
+      "Splunk",
+      "Sysmon"
+    ],
+    "points": [
+      "Ingested and indexed Windows event logs, syslog, and firewall logs into Splunk",
+      "Created SPL queries to detect brute-force login attempts and anomalous traffic",
+      "Built real-time dashboards for security event monitoring and alerting",
+      "Correlated events across multiple log sources to identify attack patterns",
+      "Configured scheduled alerts for high-severity security events"
+    ],
+    "outcome": "Built functional Splunk dashboards for security monitoring, capable of detecting brute-force attacks, anomalous logins, and correlating events across log sources.",
+    "objective": "Ingest, index, and analyze security logs from multiple sources using Splunk. Build queries and dashboards for real-time security monitoring and threat detection.",
+    "situation": "Related log events can be difficult to find across several sources."
+  }
+])

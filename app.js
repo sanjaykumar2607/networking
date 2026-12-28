@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s), all=s=>document.querySelectorAll(s)
 const paths={arrow:'M4 12h16m-7-7 7 7-7 7',download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',mail:'M2 5h20v14H2z M2 6l10 7L22 6',pin:'M12 22Q4 14 4 10a8 8 0 1 1 16 0q0 4-8 12M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',copy:'M8 8h13v13H8z M4 16H3V3h13v1'}
-all('i').forEach(i=>i.innerHTML='<svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="'+paths[i.dataset.i]+'"/></svg>')
+all('i[data-i]').forEach(i=>i.innerHTML='<svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="'+paths[i.dataset.i]+'"/></svg>')
 all('.resume').forEach(a=>a.href=resumeURL)
 const address=$('#address').textContent
 $('#email').href='mailto:'+address
@@ -9,11 +9,12 @@ $('#copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(address);ok=true}catch{
  let range=document.createRange();range.selectNodeContents($('#address'));getSelection().removeAllRanges();getSelection().addRange(range);ok=document.execCommand('copy')}
  $('#copy span').textContent=ok?'Email copied':'Select and copy the address below'
- setTimeout(()=>$('#copy span').textContent='Copy email',2400)
+ setTimeout(()=>$('#copy span').textContent='Copy',2400)
 }
 const menu=$('#menu'),nav=$('nav')
 menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open'))
 nav.onclick=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}
+document.body.appendChild(document.querySelector('#motion'))
 const video=$('video'),motion=$('#motion')
 function state(){motion.textContent=video.paused?'▶':'Ⅱ';motion.setAttribute('aria-label',video.paused?'Play animation':'Pause animation')}
 video.onplay=video.onpause=state
@@ -47,8 +48,6 @@ for(const f of ['All','Routing','Switching','Services']){
  let b=document.createElement('button');b.dataset.f=f;b.textContent=f==='All'?'All (10)':f;b.onclick=()=>filter(f);$('#filters').append(b)
 }
 filter('All')
-labs[5].title='Tracing ARP & ICMP in Wireshark'
-$('#rows').innerHTML=labs.map((x,i)=>'<div class="tile lab"><label>0'+(i+1)+' / '+x.category+'</label><h3>'+x.title+'</h3>'+tags(x.tools)+'<aside>'+x.points.length+' activities · Completed</aside>'+details(x,i)+'</div>').join('')
 const dialog=$('dialog'),body=$('article')
 let list,pos,lab
 const block=(h,s)=>'<h3>'+h+'</h3><p>'+escapeText(s)+'</p>'
@@ -63,14 +62,14 @@ function show(i){
  $('#counter').textContent=kind+' / '+(pos+1)+' of '+list.length
  $('#prev').textContent='← Previous '+kind
  $('#next').textContent='Next '+kind+' →'
- body.innerHTML='<h2 id="heading">'+escapeText(x.title)+'</h2><p>'+x.tools.join(' · ')+'</p>'+(lab?'':'<div class="pane">')+diagram(p)+'<aside>Illustrative topology · '+p.short+' · Moving dashes show links</aside>'+
- (lab?block('Situation',x.situation)+block('Task',x.objective)+'<h3>Action</h3>'+bullets(x.points)+code(x.cmd)+block('Result',x.outcome)+'<button id="related">Explore project → '+p.short+'</button>':
+ body.innerHTML='<h2 id="heading">'+escapeText(x.title)+'</h2><p>'+x.tools.join(' · ')+'</p>'+(lab?'':'<div class="pane">')+(!p?'':diagram(p)+'<aside>Illustrative topology · '+p.short+' · Moving dashes show links</aside>')+
+ (lab?block('Situation',x.situation)+block('Task',x.objective)+'<h3>Action</h3>'+bullets(x.points)+(x.cmd?code(x.cmd):'')+block(x.status==='completed'?'Result':'Progress',x.outcome)+(!p?'':'<button id="related">Explore project → '+p.short+'</button>'):
  block('Outcome',p.outcomes[0])+block('Objective',p.objective)+block('Problem',p.problem)+block('Solution',p.solution)+block('Architecture',p.architecture)+'<p>'+p.protocols.join(' · ')+'</p>'+
  (p.steps?'<h3>Protocol sequence</h3>'+bullets(p.steps.map(s=>s.title+' — '+s.text)):'')+
  '</div><div class="pane"><h3>Configuration</h3>'+p.tasks.map((t,j)=>'<h4>'+(j+1)+'. '+escapeText(t.title)+'</h4><p>'+escapeText(t.text)+'</p>'+(t.cmd?code(t.cmd):'')).join('')+
  '</div><div class="pane"><h3>CLI example</h3>'+code(p.cli.lines.join('\n'))+'<h3>Verification</h3>'+bullets(p.verification)+'<h3>Outcomes</h3>'+bullets(p.outcomes)+'<h3>Lessons learned</h3>'+bullets(p.learnings.map(t=>t.title+' — '+t.text))+'</div>')
- if(lab)$('#related').onclick=()=>{lab=false;list=projects;show(x.index)}
- if(p.id==='dhcp-ipam'&&(!lab||pos===3)){
+ if(lab&&p)$('#related').onclick=()=>{lab=false;list=projects;show(x.index)}
+ if(p?.id==='dhcp-ipam'&&(!lab||x.id==='dhcp-implementation')){
   body.querySelector('aside').insertAdjacentHTML('afterend','<div id="dora"><div class="bar">Client <div class="track"></div> DHCP server</div><p></p><button id="play">Play DORA</button> · <button id="step">Next step →</button></div>')
   let n=0
   const draw=()=>{
@@ -115,7 +114,6 @@ $('#close').onclick=()=>dialog.close()
 dialog.onkeydown=e=>{if(e.key==='ArrowRight')show(pos+1);if(e.key==='ArrowLeft')show(pos-1)}
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 
-$('#courses').innerHTML=[['AWS Academy','Cloud Architecting'],['AWS Academy','Cloud Foundations'],['Simplilearn SkillUp','AWS Networking'],['Simplilearn SkillUp','CCNA training'],['Simplilearn SkillUp','Introduction to Computer Networking'],['Cisco Networking Academy','Introduction to Cybersecurity']].map(([provider,title])=>'<div class="tile"><label>'+provider+'</label><h3>'+title+'</h3></div>').join('')
 const links=[...nav.children]
 function activeLink(){
  let current=links.filter(a=>$(a.hash).getBoundingClientRect().top<=140).pop()||links[0]
@@ -124,3 +122,38 @@ function activeLink(){
 }
 addEventListener('scroll',activeLink,{passive:true})
 activeLink()
+
+const icons=['M3 12h18m-4-4 4 4-4 4M7 4 3 8l4 4M3 8h11','M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5','M3 3h18v7H3zM3 14h18v7H3zM6 6h2M6 17h2','M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6','M12 2l9 4v6q0 6-9 10Q3 18 3 12V6zM8 12l3 3 5-6']
+const glyph=i=>'<i class="glyph"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg></i>'
+const categories=['Routing','Switching','Network Services','Troubleshooting & Packet Analysis','Security Monitoring']
+const order=['static','multi','eigrp','vlan','stp','dhcp','dns','connectivity','wireshark','nmap','sysmon','splunk']
+labs.sort((a,b)=>order.indexOf(a.id.split('-')[0])-order.indexOf(b.id.split('-')[0]))
+labs[8].title='Wireshark analysis of ARP and ICMP'
+$('#rows').innerHTML=labs.map((x,i)=>{
+ const k=[0,0,0,1,1,2,2,3,3,3,4,4][i]
+ return '<div class="tile lab"><div class="cap">'+glyph(k)+'<small>'+categories[k]+'</small></div><h3>'+x.title+'</h3>'+tags(x.tools)+'<aside>'+x.points.length+' activities · '+(x.status==='completed'?'Completed':'Practising')+'</aside>'+details(x,i).replace('View details →','View Lab Details ↗')+'</div>'
+}).join('')
+const courses=[
+ ['AWS Academy Cloud Architecting','AWS Academy','aws','Cloud & AWS'],
+ ['AWS Academy Cloud Foundations','AWS Academy','aws','Cloud & AWS'],
+ ['AWS Networking','Simplilearn SkillUp','aws','Cloud & AWS'],
+ ['CCNA training','Simplilearn SkillUp','simplilearn','Networking'],
+ ['Introduction to Computer Networking','Simplilearn SkillUp','simplilearn','Networking'],
+ ['Introduction to Cybersecurity','Cisco Networking Academy','cisco','Security'],
+ ['Certified Online Fraud Prevention Specialist (COFPS)','Hack & Fix','hackfix','Security'],
+ ['Ethical Hacking: Beginner to Advanced','IHACK Academy','ihack','Security'],
+ ['Threat Intelligence Analyst','arcX','arcx','Security']
+]
+for(const group of ['All','Cloud & AWS','Networking','Security']){
+ const button=document.createElement('button'),items=courses.filter(x=>group==='All'||group===x[3])
+ button.textContent=group+' ('+items.length+')'
+ button.onclick=()=>{
+ all('#categories button').forEach(t=>t.setAttribute('aria-pressed',button===t))
+ $('#courses').innerHTML=items.map(([name,issuer,logo,category])=>'<div class="tile"><div class="cap"><img src="media/'+logo+'.png" alt="">'+glyph(category==='Security'?4:category==='Networking'?1:2)+'</div><label>'+category+'</label><h3>'+name+'</h3><p>'+issuer+'</p></div>').join('')
+ }
+ $('#categories').append(button)
+}
+$('#categories button').click()
+all('#tools .tile').forEach((t,i)=>{t.querySelector('label').outerHTML=glyph([0,1,3][i]);t.querySelector('p').outerHTML=tags(t.querySelector('p').textContent.split(' · '))})
+all('#experience .tile').forEach((t,i)=>{t.insertAdjacentHTML('afterbegin','<small>'+(i?'Volunteer':'Training')+'</small>')})
+
