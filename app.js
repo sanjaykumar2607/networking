@@ -43,9 +43,10 @@ let list,pos,lab
 const block=(h,s)=>'<h3>'+h+'</h3><p>'+escapeText(s)+'</p>'
 const bullets=a=>'<ul>'+a.map(x=>'<li>'+escapeText(x)+'</li>').join('')+'</ul>'
 const code=s=>'<pre>'+escapeText(s)+'</pre>'
-let timer
-dialog.onclose=()=>clearInterval(timer)
+let timer,stopFlow
+dialog.onclose=()=>{if(!dialog.open){stopFlow?.();clearInterval(timer)}}
 function show(i){
+ stopFlow?.();stopFlow=null;dialog.classList.remove("caseview")
  clearInterval(timer)
  pos=(i+list.length)%list.length
  const x=list[pos],p=lab?projects[x.index]:x,kind=lab?'lab':'project'
@@ -53,14 +54,14 @@ function show(i){
  $('#prev').textContent='← Previous '+kind
  $('#next').textContent='Next '+kind+' →'
  if(x.extra){$('#tabs').hidden=true;body.innerHTML='<h2 id="heading">'+escapeText(x.title)+'</h2>'+tags(x.technologies)+block(x.status==='planned'?'Planned work':'Overview',x.summary)+bullets(x.points);if(!dialog.open)dialog.showModal();body.scrollTop=0;return}
- body.innerHTML='<h2 id="heading">'+escapeText(x.title)+'</h2><p>'+x.tools.join(' · ')+'</p>'+(lab?'':'<div class="pane">')+(!p?'':diagram(p)+'<aside>Illustrative topology · '+p.short+' · Moving dashes show links</aside>')+
+ dialog.classList.toggle('caseview',!lab);body.innerHTML='<h2 id="heading">'+escapeText(x.title)+'</h2><p>'+x.tools.join(' · ')+'</p>'+(lab?'':'<div class="pane">')+(!lab?'<div id="walk"></div>':!p?'':diagram(p)+'<aside>Illustrative topology · '+p.short+' · Moving dashes show links</aside>')+
  (lab?block('Situation',x.situation)+block('Task',x.objective)+'<h3>Action</h3>'+bullets(x.points)+(x.cmd?code(x.cmd):'')+block(x.status==='completed'?'Result':'Progress',x.outcome)+(!p?'':'<button id="related">Explore project → '+p.short+'</button>'):
  block('Outcome',p.outcomes[0])+block('Objective',p.objective)+block('Problem',p.problem)+block('Solution',p.solution)+block('Architecture',p.architecture)+'<p>'+p.protocols.join(' · ')+'</p>'+
  (p.steps?'<h3>Protocol sequence</h3>'+bullets(p.steps.map(s=>s.title+' — '+s.text)):'')+
- '</div><div class="pane"><h3>Configuration</h3>'+p.tasks.map((t,j)=>'<h4>'+(j+1)+'. '+escapeText(t.title)+'</h4><p>'+escapeText(t.text)+'</p>'+(t.cmd?code(t.cmd):'')).join('')+
- '</div><div class="pane"><h3>CLI example</h3>'+code(p.cli.lines.join('\n'))+'<h3>Verification</h3>'+bullets(p.verification)+'<h3>Outcomes</h3>'+bullets(p.outcomes)+'<h3>Lessons learned</h3>'+bullets(p.learnings.map(t=>t.title+' — '+t.text))+'</div>')
+ '</div><div class="pane"><h3>Configuration</h3>'+p.tasks.map((t,j)=>'<details '+(j===0?'open':'')+'><summary>0'+(j+1)+' · '+escapeText(t.title)+'</summary><p>'+escapeText(t.text)+'</p>'+(t.cmd?code(t.cmd):'')+'</details>').join('')+
+ '</div><div class="pane"><div id="console"></div><h3>Verification</h3>'+bullets(p.verification)+'<h3>Outcomes</h3>'+bullets(p.outcomes)+'<h3>Lessons learned</h3>'+bullets(p.learnings.map(t=>t.title+' — '+t.text))+'</div>')
  if(lab&&p)$('#related').onclick=()=>{lab=false;list=projects;show(x.index)}
- if(p?.id==='dhcp-ipam'&&(!lab||x.id==='dhcp-implementation')){
+ if(p?.id==='dhcp-ipam'&&lab&&x.id==='dhcp-implementation'){
   body.querySelector('aside').insertAdjacentHTML('afterend','<div id="dora"><div class="bar">Client <div class="track"></div> DHCP server</div><p></p><button id="play">Play DORA</button> · <button id="step">Next step →</button></div>')
   let n=0
   const draw=()=>{
@@ -79,12 +80,12 @@ function show(i){
  tabs.replaceChildren()
  tabs.hidden=lab
  if(!lab){
-  const panels=body.querySelectorAll('.pane')
-  ;['Overview','Configuration','Verification'].forEach((title,index)=>{
+  terminal(p);const panels=body.querySelectorAll('.pane')
+  ;['Topology','Configuration','CLI & checks'].forEach((title,index)=>{
    const tab=document.createElement('button')
    tab.textContent=title
    tab.onclick=()=>{
-    panels.forEach((panel,j)=>panel.hidden=index!==j)
+    stopFlow?.();if(index===0)stopFlow=walkthrough(p);panels.forEach((panel,j)=>panel.hidden=index!==j)
     Array.from(tabs.children).forEach((b,j)=>b.setAttribute('aria-pressed',index===j))
     body.scrollTop=0
    }
