@@ -53,6 +53,7 @@ function show(i){
  $('#counter').textContent=kind+' / '+(pos+1)+' of '+list.length
  $('#prev').textContent='← Previous '+kind
  $('#next').textContent='Next '+kind+' →'
+ if(lab)return showLab(x)
  if(x.extra){$('#tabs').hidden=true;body.innerHTML='<h2 id="heading">'+escapeText(x.title)+'</h2>'+tags(x.technologies)+block(x.status==='planned'?'Planned work':'Overview',x.summary)+bullets(x.points);if(!dialog.open)dialog.showModal();body.scrollTop=0;return}
  dialog.classList.toggle('caseview',!lab);body.innerHTML='<h2 id="heading">'+escapeText(x.title)+'</h2><p>'+x.tools.join(' · ')+'</p>'+(lab?'':'<div class="pane">')+(!lab?'<div id="walk"></div>':!p?'':diagram(p)+'<aside>Illustrative topology · '+p.short+' · Moving dashes show links</aside>')+
  (lab?block('Situation',x.situation)+block('Task',x.objective)+'<h3>Action</h3>'+bullets(x.points)+(x.cmd?code(x.cmd):'')+block(x.status==='completed'?'Result':'Progress',x.outcome)+(!p?'':'<button id="related">Explore project → '+p.short+'</button>'):
@@ -60,22 +61,6 @@ function show(i){
  (p.steps?'<h3>Protocol sequence</h3>'+bullets(p.steps.map(s=>s.title+' — '+s.text)):'')+
  '</div><div class="pane"><h3>Configuration</h3>'+p.tasks.map((t,j)=>'<details '+(j===0?'open':'')+'><summary>0'+(j+1)+' · '+escapeText(t.title)+'</summary><p>'+escapeText(t.text)+'</p>'+(t.cmd?code(t.cmd):'')+'</details>').join('')+
  '</div><div class="pane"><div id="console"></div><h3>Verification</h3>'+bullets(p.verification)+'<h3>Outcomes</h3>'+bullets(p.outcomes)+'<h3>Lessons learned</h3>'+bullets(p.learnings.map(t=>t.title+' — '+t.text))+'</div>')
- if(lab&&p)$('#related').onclick=()=>{lab=false;list=projects;show(x.index)}
- if(p?.id==='dhcp-ipam'&&lab&&x.id==='dhcp-implementation'){
-  body.querySelector('aside').insertAdjacentHTML('afterend','<div id="dora"><div class="bar">Client <div class="track"></div> DHCP server</div><p></p><button id="play">Play DORA</button> · <button id="step">Next step →</button></div>')
-  let n=0
-  const draw=()=>{
-   const s=p.steps[n]
-   $('#dora p').textContent=(n+1)+'/4 · '+s.title+' — '+s.text
-   $('.track').className='track '+(n%2?'back':'forward')
-  }
-  const advance=()=>{n=(n+1)%4;draw()}
-  const stop=()=>{clearInterval(timer);timer=null;$('#play').textContent='Play DORA'}
-  stop();draw()
-  $('#step').onclick=()=>{stop();advance()}
-  $('#play').onclick=()=>{if(timer){stop();return}$('#play').textContent='Pause';timer=setInterval(advance,3500)}
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('#play').click()
- }
  const tabs=$('#tabs')
  tabs.replaceChildren()
  tabs.hidden=lab
