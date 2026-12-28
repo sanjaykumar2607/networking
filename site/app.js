@@ -793,95 +793,53 @@
     return `<ul class="check-list">${arr.map((x) => `<li><span class="ck">✓</span>${esc(x)}</li>`).join('')}</ul>`;
   }
 
-  function projectModalHTML(p, items) {
-    const d = DETAILS[p.id] || {};
-    const V2 = V || {};
-    const list = items || P.networkingProjects;
-    const idx = list.findIndex((x) => x.id === p.id);
-    const level = p.level ? P.networkingLevels.find((l) => l.level === p.level) : null;
-    const badge = level ? `PROJECT ${p.index} · ${level.name.toUpperCase()}` : `PROJECT ${p.index || '—'} · ${(p.kindLabel || '').toUpperCase()}`;
-    let html = `<div class="detail-nav">
-        <button type="button" class="back-link" data-modal-back>← Back to Projects</button>
-        <span class="detail-count">${idx >= 0 ? `Project ${idx + 1} of ${list.length}` : esc(p.kindLabel || 'Project')}</span>
-      </div>
-      <div class="detail-hero">
-        <span class="pill detail-badge">${esc(badge)}</span>
-        <span class="pill ${p.status === 'planned' ? 'amber' : 'green'}">${p.status === 'planned' ? 'Planned design' : 'Completed'}</span>
-        <h2>${esc(p.title)}</h2>
-        <p class="detail-summary">${esc(p.summary || '')}</p>
-        ${p.result ? `<div class="modal-result">${esc(p.result)}</div>` : ''}
-        ${symbolChips(p.technologies)}
-      </div>`;
+  function projectModalHTML(p,items){
+ const d=DETAILS[p.id],index=items.indexOf(p),planned=p.status==='planned',academic=p.kind==='academic',net=p.kind==='networking',traffic=p.id==='traffic-analysis'
+ const group=P.networkingLevels.find(l=>l.level===p.level)?.name||p.kindLabel
+ const category=['Network Services','Switching','Campus Design','NAT / PAT','Dynamic Routing','High Availability','IPv6','BGP','MPLS','WAN / LAN','Access Control','VPN','Network Security','Monitoring','Automation','Wireless LAN','Cloud Networking','Quality of Service','Voice over IP'][index]
+ const serial=String(index+1).padStart(2,'0')
+ const meta=net?category:(academic?(index?'Deep Learning':'Machine Learning'):traffic?'Packet Analysis':'Security Monitoring')
+ const section=(title,inner)=>'<section class="study"><h3>'+esc(title)+'</h3>'+inner+'</section>'
+ const prose=t=>'<div class="copybox">'+esc(t)+'</div>'
+ const checks=arr=>'<div class="criteria">'+arr.map(t=>'<p><span>'+(planned?'○':'✓')+'</span>'+esc(t)+'</p>').join('')+'</div>'
+ const pills=a=>'<div class="tech">'+[...new Set(a.filter(Boolean))].map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'
+ const ids=atlas[p.id][0].split(/[|,]/).length
+ const tags=[...(p.technologies||[]),...(d.protocols||[]),...(d.tools||[])]
+ let html='<div class="studyInner"><div class="series">Project '+serial+' · '+esc(group)+'</div><h2>'+esc(p.title)+'</h2><div class="meta">'+(p.id==='multi-area-ospf'?'<span>Completed · April 2024</span><span>Duration · 4 weeks</span>':'')+'<span>Category · '+esc(meta)+'</span><span>'+ids+(academic?' workflow stages':' topology nodes')+'</span><span class="'+(planned?'planned':'complete')+'">'+(planned?'Planned design':'Completed')+'</span></div>'+pills(p.technologies||d.tools)
+ html+=section('Project Objective',prose(d.objective))
+ html+=section('Problem Statement','<div class="compare"><div><strong>The Problem</strong><p>'+esc(d.problem)+'</p></div><span>→</span><div><strong>'+(planned?'Proposed Solution':'The Solution')+'</strong><p>'+esc(d.solution)+'</p></div></div>')
+ html+=section(academic?'Model Workflow':'Network Topology','<div id="atlas"></div><p class="caption">Illustrative '+(academic?'model pipeline':'topology')+' · '+(planned?'Proposed design. Testing is pending.':'Animated paths explain the design. They are not live captures.')+'</p>')
+ html+=section('Technical Architecture',prose(d.architecture))+section(academic?'Tools & Methods':'Technologies & Protocols',pills(tags))
+ let tasks=d.tasks||P.academicDetails[p.id]?.sections.find(s=>s.type==='steps')?.items||[]
+ if(traffic)tasks=tasks.slice(0,3)
+ const tiles=a=>'<div class="workgrid">'+a.map((t,i)=>'<div><span>'+(i+1)+'</span><div><strong>'+esc(t.title)+'</strong><p>'+esc(t.text)+'</p></div></div>').join('')+'</div>'
+ if(tasks.length)html+=section(planned?'Planned Configuration':academic?'Model Development':'Configuration Tasks',tiles(tasks))
+ html+=section(planned?'Verification Plan':'Verification & Testing',checks(d.verification))
+ html+=section(planned?'Expected Outcomes':'Key Outcomes',checks(d.outcomes))
+ if(d.concept?.steps)html+=section(d.concept.title,prose(d.concept.intro)+tiles(d.concept.steps))
+ const commands=tasks.filter(t=>t.cmd)
+ if(commands.length&&!traffic)html+=section(planned?'Proposed Commands':'Configuration Commands','<div class="workgrid snippets">'+commands.map(t=>'<div><strong>'+esc(t.title)+'</strong><pre tabindex="0">'+esc(t.cmd)+'</pre></div>').join('')+'</div>')
+ if(projects.some(v=>v.id===p.id))html+=section('Reading the CLI Output','<div id="console"></div>')
+ const gallery=P.securityGalleries[p.id]||[]
+ if(gallery.length)html+=section('Illustrative Lab Views','<div class="examples">'+gallery.map(g=>'<figure><img loading="lazy" src="assets/'+esc(g.src)+'" alt="'+esc(g.caption)+'"><figcaption>'+esc(g.caption)+'</figcaption></figure>').join('')+'</div>')
+ if(!gallery.length&&d.screenshots?.length)html+=section(planned?'Planned Screenshots':'Project Screenshots','<p class="caption">Capture checklist · Original screenshots have not been attached.</p><div class="shots">'+d.screenshots.map(s=>'<div><span>▧</span>'+esc(s.label)+'<code>'+esc(s.file)+'</code></div>').join('')+'</div>')
+ if(d.learnings?.length)html+=section(planned?'Learning Goals':'Key Learnings','<div class="lessons">'+d.learnings.map(t=>'<div><strong>'+esc(t.title)+'</strong><p>'+esc(t.text)+'</p></div>').join('')+'</div>')
+ return html+'</div>'
+}
+function caseFrame(state,idx){
+ const {item,items}=state,foot=$('#modalFoot'),head=$('#modalKicker')
+ const sibling=n=>items[(idx+n+items.length)%items.length]
+ head.innerHTML='<div class="shead"><div><small>'+esc(item.kindLabel||'Project')+'</small><strong>'+esc(item.title)+'</strong></div><button type="button" class="return">← Back to Portfolio</button></div>'
+ const jump=(k,n)=>'<button type="button" id="'+(n<0?'mPrev':'mNext')+'" title="'+esc(sibling(n).title)+'"><small>'+k+' Project</small><strong>'+esc(sibling(n).title)+'</strong></button>'
+ foot.innerHTML='<button type="button" class="return">← Back to Projects</button>'+jump('Prev',-1)+'<span>'+(idx+1)+' / '+items.length+'</span>'+jump('Next',1)
+ document.querySelectorAll('#modal .return').forEach(b=>b.onclick=closeModal)
+ animateCase(item)
+}
 
-    if(p.status==='planned')return html+sec('Planned scope',checkList(p.points))
-    if(projects.some(v=>v.id===p.id))html+='<div id="walk"></div><div id="console"></div>'
-    if (d.tools?.length) {
-      html += `<div class="tools-box"><span class="tools-label">🔧 Tools Used</span>${chips(d.tools)}</div>`;
-    }
-    if (d.objective) html += sec('Project Objective', proseBox(d.objective), '🎯');
-    if (d.problem || d.solution) html += sec('Problem Statement', `<div class="ps-grid">
-      <div class="ps-card problem"><span class="ps-title">⚠️ The Problem</span><p>${esc(d.problem || '')}</p></div>
-      <div class="ps-card solution"><span class="ps-title">✓ The Solution</span><p>${esc(d.solution || '')}</p></div>
-    </div>`, '🧩');
-
-    if (p.kind === 'networking' && p.status==='completed') {
-      html += sec('Network Topology', (V2.topologySVG ? V2.topologySVG(p) : ''), '🗺️');
-    }
-    if (d.architecture) html += sec('Technical Architecture', proseBox(d.architecture), '🏗️');
-    if (d.protocols?.length) html += sec('Technologies & Protocols', symbolChips(d.protocols), '⚙️');
-
-    if (d.tasks?.length) html += sec('Configuration Tasks', `<div class="task-grid">${d.tasks.map((t, i) => `
-      <div class="task-card"><span class="task-n">${i + 1}</span>
-        <div><strong>${esc(t.title)}</strong><p>${esc(t.text)}</p>
-        ${t.cmd ? `<pre class="cmd-snippet">${esc(t.cmd)}</pre>` : ''}</div>
-      </div>`).join('')}</div>`, '🛠️');
-
-    if (d.verification?.length) html += sec('Verification & Testing', checkList(d.verification), '✅');
-    if (d.outcomes?.length) html += sec('Key Outcomes', checkList(d.outcomes), '🏆');
-
-    if (d.concept) html += sec(d.concept.title, `<p class="concept-intro">${esc(d.concept.intro)}</p>
-      <div class="concept-grid">${d.concept.steps.map((s) => `
-        <div class="concept-card"><span class="concept-badge">${esc(s.badge)}</span>
-          <strong>${esc(s.title)}</strong><p>${esc(s.text)}</p></div>`).join('')}</div>`, '🔄');
-
-    // Academic methodology & workflow from the verified project documentation
-    const acad = P.academicDetails[p.id];
-    if (acad) {
-      const steps = acad.sections.find((s) => s.type === 'steps');
-      const diagram = acad.sections.find((s) => s.type === 'diagram');
-      const wf = diagram ? P.academicWorkflows[diagram.diagram] : null;
-      if (steps) html += sec(steps.title, `<div class="modal-steps">${steps.items.map((i) =>
-        `<div class="modal-step"><span class="n">${esc(i.n)}</span><div><strong>${esc(i.title)}</strong><span>${esc(i.text)}</span></div></div>`).join('')}</div>`, '🔬');
-      if (wf) html += sec(diagram.title, `<div class="workflow">${wf.nodes.map((n, i) =>
-        `${i ? '<span class="wf-arrow">→</span>' : ''}<span class="wf-node">${n.icon} ${esc(n.label)}</span>`).join('')}</div>`, '🧭');
-    }
-
-    if (d.cli && !projects.some(v=>v.id===p.id)) html += sec('Configuration Commands', V2.terminalHTML ? V2.terminalHTML(d.cli) : '', '⌨️');
-
-    const cleanCaption = (s) => /illustrative|not a screenshot|not genuine/i.test(s)
-      ? '' : s.replace(/\s*\((simulated[^)]*|illustrative diagram|sample data)\)/gi, '').trim();
-    const gallery = P.securityGalleries[p.id];
-    if (gallery) {
-      html += sec('Illustrative lab visuals', `<div class="gallery">${gallery.map((g) => {
-        const cap = cleanCaption(g.caption);
-        return `<figure class="gallery-item">
-          <img src="assets/${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy" />
-          ${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`;
-      }).join('')}</div>`, '🖼️');
-    }
-
-    // Intentionally empty slots for the user's own lab screenshots
-
-    if (d.learnings?.length) html += sec('Key Learnings', `<div class="learn-grid">${d.learnings.map((l) => `
-      <div class="learn-card"><span class="learn-ico">${l.icon}</span><strong>${esc(l.title)}</strong><p>${esc(l.text)}</p></div>`).join('')}</div>`, '💡');
-
-    return html;
-  }
-
-  function labModalHTML(){return '<div id="tabs"></div><div id="labDetail"></div>'}
+function labModalHTML(){return '<div id="tabs"></div><div id="labDetail"></div>'}
   function openModal(state) {
     if (!modalState) lastFocus=document.activeElement;endGuide();modalState = state;
-    const { type, item={} } = state;
+    const { type, item={} } = state;$('#modal').classList.toggle('fullcase',type==='project');
     $('#modalKicker').textContent = type === 'lab' ? 'Hands-on Lab'
       : type === 'project' ? (item.kindLabel || 'Project') : (state.kicker || 'Details');
     $('#modalBody').innerHTML = type === 'plain' ? state.html
@@ -889,7 +847,7 @@
       : projectModalHTML(item, state.items);
     const project=projects.find(v=>v.id===item?.id)
     if(type==='lab')showLab(item,idx=>openModal({type:'project',item:P.networkingProjects[idx],items:P.networkingProjects}))
-    if(type==='project'&&project){caseTabs(project)}
+    if(type==='project'&&project)terminal(project)
     $('#modalBody').scrollTop = 0;
     $('#modalBody').querySelector('[data-modal-back]')?.addEventListener('click', () => {
       closeModal();
@@ -902,6 +860,7 @@
       <button type="button" id="mPrev" >← Prev ${unit}</button>
       <span style="font-size:11px;color:var(--faint)">${idx >= 0 ? `${idx + 1} / ${items.length}` : ''}</span>
       <button type="button" id="mNext" >Next ${unit} →</button>`;
+    if(type==='project')caseFrame(state,idx);
     $('#mPrev')?.addEventListener('click', () => modalStep(-1));
     $('#mNext')?.addEventListener('click', () => modalStep(1));
     $('#modalFoot').hidden=!items.length;
@@ -928,7 +887,7 @@
     document.addEventListener('keydown', (e) => {
       if ($('#modalBackdrop').hidden) return;
       if (e.key === 'Escape') closeModal();
-      if (e.key === 'ArrowLeft') modalStep(-1);
+      if(e.target.closest('#viewport,pre'))return; if (e.key === 'ArrowLeft') modalStep(-1);
       if (e.key === 'ArrowRight') modalStep(1);
     });
   }
