@@ -1375,3 +1375,240 @@ labs.push(...[
     "situation": "Related log events can be difficult to find across several sources."
   }
 ])
+
+const additional=[
+  {
+    "title": "Access Control Lists – Network Traffic Filtering",
+    "extra": true,
+    "technologies": [
+      "ACL",
+      "Cisco IOS",
+      "GNS3"
+    ],
+    "summary": "Planned: standard and extended ACLs to filter traffic at network boundaries and protect segment access.",
+    "status": "planned",
+    "points": [
+      "Plan standard and extended ACLs applied at network boundaries.",
+      "Filter traffic by source, destination and protocol.",
+      "Verify permitted and denied flows during practice."
+    ]
+  },
+  {
+    "title": "Site-to-Site IPsec VPN",
+    "extra": true,
+    "technologies": [
+      "IPsec",
+      "IKE",
+      "VPN",
+      "GNS3",
+      "Cisco IOS"
+    ],
+    "summary": "Planned: site-to-site IPsec VPN tunnel design with IKE phase negotiation and encrypted site connectivity.",
+    "status": "planned",
+    "points": [
+      "Plan IKE phase negotiation and IPsec SA establishment.",
+      "Design encrypted site-to-site tunnel connectivity.",
+      "Verify tunnel formation and protected flows during practice."
+    ]
+  },
+  {
+    "title": "Enterprise Firewall & DMZ Architecture",
+    "extra": true,
+    "technologies": [
+      "Firewall",
+      "DMZ",
+      "Zone-Based Policy",
+      "GNS3"
+    ],
+    "summary": "Planned: enterprise firewall policy design with DMZ placement for public services and internal segmentation.",
+    "status": "planned",
+    "points": [
+      "Plan firewall policy zones for internal, DMZ and external segments.",
+      "Place public services safely inside the DMZ.",
+      "Review rule sets for least-privilege access during practice."
+    ]
+  },
+  {
+    "title": "Network Monitoring – SNMP, Syslog & Zabbix",
+    "extra": true,
+    "technologies": [
+      "SNMP",
+      "Syslog",
+      "Zabbix",
+      "Monitoring"
+    ],
+    "summary": "Planned: network monitoring with SNMP polling, Syslog centralisation and Zabbix dashboards for device health.",
+    "status": "planned",
+    "points": [
+      "Plan SNMP polling for device and interface health.",
+      "Centralise syslogs for event review.",
+      "Design Zabbix dashboards and alerting during practice."
+    ]
+  },
+  {
+    "title": "Network Automation with Python & Ansible",
+    "extra": true,
+    "technologies": [
+      "Python",
+      "Ansible",
+      "Automation",
+      "Git"
+    ],
+    "summary": "Planned: network automation using Python and Ansible for repeatable configuration and inventory-driven changes.",
+    "status": "planned",
+    "points": [
+      "Plan repeatable configuration workflows with Ansible playbooks.",
+      "Practise inventory-driven network changes.",
+      "Automate verification tasks with Python during practice."
+    ]
+  },
+  {
+    "title": "Enterprise Wireless LAN Architecture",
+    "extra": true,
+    "technologies": [
+      "WLAN",
+      "Wireless",
+      "Controller",
+      "802.11"
+    ],
+    "summary": "Planned: enterprise WLAN architecture with controller-based AP management, roaming and guest access design.",
+    "status": "planned",
+    "points": [
+      "Plan controller-based AP placement and channel planning.",
+      "Design roaming and guest access segments.",
+      "Review WLAN security options during practice."
+    ]
+  },
+  {
+    "title": "AWS VPC – Cloud Network Architecture",
+    "extra": true,
+    "technologies": [
+      "AWS",
+      "VPC",
+      "Subnets",
+      "Route Tables",
+      "Security Groups"
+    ],
+    "summary": "Planned: cloud network architecture in AWS VPC with subnets, route tables, gateways and security groups.",
+    "status": "planned",
+    "points": [
+      "Plan VPC CIDR layout with public and private subnets.",
+      "Design route tables, gateways and security groups.",
+      "Review cloud connectivity patterns during practice."
+    ]
+  },
+  {
+    "title": "Quality of Service (QoS) Implementation",
+    "extra": true,
+    "technologies": [
+      "QoS",
+      "Classification",
+      "Marking",
+      "Queuing"
+    ],
+    "summary": "Planned: QoS implementation with classification, marking and queuing strategies for latency-sensitive traffic.",
+    "status": "planned",
+    "points": [
+      "Plan classification and marking for traffic classes.",
+      "Design queuing strategies for latency-sensitive flows.",
+      "Review policy placement across interfaces during practice."
+    ]
+  },
+  {
+    "title": "Enterprise VoIP Network Architecture",
+    "extra": true,
+    "technologies": [
+      "VoIP",
+      "SIP",
+      "Voice VLAN",
+      "QoS"
+    ],
+    "summary": "Planned: enterprise VoIP network architecture with voice VLAN design, call signalling fundamentals and QoS for voice traffic.",
+    "status": "planned",
+    "points": [
+      "Plan voice VLAN design and call-path addressing.",
+      "Review SIP signalling fundamentals.",
+      "Design QoS treatment for voice traffic during practice."
+    ]
+  },
+  {
+    "title": "Network Traffic Analysis Using Wireshark and Nmap",
+    "extra": true,
+    "technologies": [
+      "Wireshark",
+      "Nmap",
+      "TCP/IP",
+      "DNS",
+      "ARP",
+      "ICMP"
+    ],
+    "summary": "I examined network traffic in an isolated lab using Wireshark and compared the protocols visible in packet captures.",
+    "status": "completed",
+    "points": [
+      "Compared TCP and UDP traffic",
+      "Reviewed DNS, ARP and ICMP exchanges"
+    ]
+  },
+  {
+    "title": "Windows Security Monitoring Using Sysmon and Splunk",
+    "extra": true,
+    "technologies": [
+      "Sysmon",
+      "Splunk",
+      "Windows Event Viewer",
+      "Log Analysis"
+    ],
+    "summary": "Set up a Windows security monitoring lab and practised reading security telemetry.",
+    "status": "completed",
+    "points": [
+      "Windows security monitoring lab set up with Event Viewer and Sysmon.",
+      "Security Event IDs 4624 and 4625 examined.",
+      "Basic Splunk searches and security log analysis practised."
+    ]
+  },
+  {
+    "title": "Fake News Detection Using Machine Learning and NLP",
+    "extra": true,
+    "technologies": [
+      "NLP",
+      "BOW",
+      "TF-IDF",
+      "Random Forest",
+      "Logistic Regression",
+      "SVM",
+      "MLP",
+      "Naïve Bayes",
+      "PCA",
+      "t-SNE"
+    ],
+    "summary": "Academic research project detecting fake news on social media with NLP feature engineering and machine-learning classification, comparing six algorithms over BOW and TF-IDF pipelines.",
+    "status": "completed",
+    "points": [
+      "NLP preprocessing, BOW and TF-IDF feature engineering.",
+      "Compared Naïve Bayes, Decision Tree, Random Forest, Logistic Regression, SVM and MLP.",
+      "Reported result: Random Forest 62.93% accuracy (BOW) per the project report."
+    ]
+  },
+  {
+    "title": "Deepfake Detection Using Deep Learning",
+    "extra": true,
+    "technologies": [
+      "TensorFlow",
+      "Keras",
+      "Python",
+      "Xception",
+      "CNN",
+      "Transfer Learning",
+      "Dlib",
+      "Google Colab",
+      "ImageNet"
+    ],
+    "summary": "Academic deepfake image detection research using a two-stage pipeline: a custom CNN baseline followed by Xception transfer learning for real/fake image classification.",
+    "status": "completed",
+    "points": [
+      "Two-stage approach: custom CNN baseline, then Xception transfer learning.",
+      "Dlib face extraction, 224 × 224 inputs, Nadam and SGD experiments.",
+      "Reported result: ≈82.66% accuracy with Xception per the project report."
+    ]
+  }
+]
