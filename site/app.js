@@ -57,6 +57,40 @@ function caseFrame(state,idx){
 }
 
 function labModalHTML(){return '<div id="tabs"></div><div id="labDetail"></div>'}
+  const labPhotos={
+  "enterprise-switching": [
+    "https://drive.google.com/file/d/1w6Htkk5zW512iqTgOv_n3f54GOB1jUoL/view?usp=drivesdk",
+    "VLAN 10 & 20 · Switch trunk diagram"
+  ],
+  "vlan-trunking-intervlan": [
+    "https://drive.google.com/file/d/1w6Htkk5zW512iqTgOv_n3f54GOB1jUoL/view?usp=drivesdk",
+    "VLAN 10 & 20 · Switch trunk diagram"
+  ],
+  "multi-area-ospf": [
+    "https://drive.google.com/file/d/1kBzKcAWLtNT5VcChh8mK5PtXwCje4pJi/view?usp=drivesdk",
+    "GNS3 · Area 0 backbone and Area 18"
+  ],
+  "dhcp-ipam": [
+    "https://drive.google.com/file/d/1D3qXkZ38uh5bfpdiz908MsJ3nYE_e0OZ/view?usp=drivesdk",
+    "Wireshark · DHCP Discover through ACK"
+  ],
+  "dhcp-implementation": [
+    "https://drive.google.com/file/d/1D3qXkZ38uh5bfpdiz908MsJ3nYE_e0OZ/view?usp=drivesdk",
+    "Wireshark · DHCP Discover through ACK"
+  ],
+  "wireshark-protocols": [
+    "https://drive.google.com/file/d/1D3qXkZ38uh5bfpdiz908MsJ3nYE_e0OZ/view?usp=drivesdk",
+    "Wireshark · DHCP Discover through ACK"
+  ],
+  "static-default-routing": [
+    "https://drive.google.com/file/d/1rio9AMdgYuujQ6otSfendcAu8spdghVH/view?usp=drivesdk",
+    "GNS3 · Static routing and ping test"
+  ],
+  "connectivity-troubleshooting": [
+    "https://drive.google.com/file/d/1rio9AMdgYuujQ6otSfendcAu8spdghVH/view?usp=drivesdk",
+    "GNS3 · Static routing and ping test"
+  ]
+};
   function openModal(state) {
     if (!modalState) lastFocus=document.activeElement;endGuide();modalState = state;
     const { type, item={} } = state;$('#modal').classList.toggle('fullcase',type==='project');
@@ -68,6 +102,14 @@ function labModalHTML(){return '<div id="tabs"></div><div id="labDetail"></div>'
     const project=projects.find(v=>v.id===item?.id)
     if(type==='lab')showLab(item,idx=>openModal({type:'project',item:P.networkingProjects[idx],items:ordered}))
     if(type==='project'&&project)terminal(project)
+    const photo=labPhotos[item.id]
+    if(photo){
+      const [url,label]=photo
+      const block='<aside class="labPhoto"><div><small>RELATED TRAINING IMAGE · GOOGLE DRIVE</small><strong>'+label+'</strong></div><a target="_blank" rel="noopener noreferrer" href="'+url+'">Request access ↗</a></aside>'
+      const heading=document.querySelector('#modalBody h1,#modalBody h2')
+      if(type==='project'&&heading)heading.insertAdjacentHTML('afterend',block)
+      else $('#modalBody').insertAdjacentHTML('afterbegin',block)
+    }
     $('#modalBody').scrollTop = 0;
     $('#modalBody').querySelector('[data-modal-back]')?.addEventListener('click', () => {
       closeModal();
