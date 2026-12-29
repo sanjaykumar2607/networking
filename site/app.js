@@ -314,7 +314,7 @@ function mountGallery(id){
 
   
 const profile=P.profile,network=P.networkingProjects.filter(p=>p.status==='completed')
-const pick=[4,1,5,0,7,8],ordered=[...pick,2,3,6,9].map(i=>network[i])
+const pick=[4,0,1,5,7,8],ordered=[...pick,2,3,6,9].map(i=>network[i])
 const notes=[
 ['DHCP address management','Traced the four-message lease exchange and checked that dynamic leases stayed clear of static devices.','DHCP · DORA'],
 ['Enterprise switching','Separated user and server VLANs, bundled uplinks with LACP and checked trunk membership.','VLAN · STP · LACP'],
@@ -422,14 +422,14 @@ $('#main').addEventListener('click',e=>{
  if(item)openModal({type:isLab?'lab':'project',items,item})
 })
 const domains=[
- ['Networking fundamentals','M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M2 12h20M12 2Q3 12 12 22Q21 12 12 2','OSI model|TCP/IP|IPv4 & IPv6|Subnetting'],
- ['Routing','M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4','Static routes|OSPF|BGP|EIGRP basics'],
- ['Switching','M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5','VLANs|STP / RSTP|EtherChannel|802.1Q'],
- ['Network services','M3 3h18v7H3zM3 14h18v7H3zM6 6h2M6 17h2','DHCP|DNS|NAT / PAT|HSRP / VRRP'],
- ['Tools & troubleshooting','M3 3h18v18H3zM6 8l4 4-4 4m7 0h5','Wireshark|GNS3|Packet Tracer|Ping & traceroute'],
- ['Operating systems','M3 3h18v14H3zM12 17v4M7 21h10','Windows|Linux|Cisco IOS']
+ ['Networking Fundamentals','M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M2 12h20M12 2Q3 12 12 22Q21 12 12 2','OSI Model|TCP/IP|IPv4 & IPv6|Subnetting|LAN/WAN'],
+ ['Routing','M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4','Static Routing|Default Routing|OSPF|Multi-Area OSPF|EIGRP & BGP basics'],
+ ['Switching','M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5','VLANs|Trunking|Inter-VLAN Routing|STP/RSTP|EtherChannel|LACP / PAgP'],
+ ['Core Network Services','M3 3h18v7H3zM3 14h18v7H3zM6 6h2M6 17h2','DNS|DHCP|NAT / PAT|ARP|ICMP|HSRP / VRRP'],
+ ['Tools & troubleshooting','M3 3h18v18H3zM6 8l4 4-4 4m7 0h5','GNS3|Cisco Packet Tracer|Wireshark|Ping & traceroute|Splunk|Sysmon'],
+ ['Operating Systems','M3 3h18v14H3zM12 17v4M7 21h10','Windows|Linux|Cisco IOS']
 ]
-$('.domains').innerHTML=domains.map(([title,path,terms])=>'<div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="'+path+'"/></svg><h3>'+title+'</h3><div>'+terms.split('|').map(t=>'<span>'+t+'</span>').join('')+'</div></div>').join('')
+$('.domains').innerHTML=domains.map(([title,path,terms])=>'<div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="'+path+'"/></svg><h3>'+title+'</h3><div>'+terms.split('|').map((t,i)=>'<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="'+domains[({DNS:0,DHCP:3,ARP:3,ICMP:0,Windows:5,Linux:4,Wireshark:1,GNS3:5,VLANs:2,Subnetting:2}[t]??[2,1,0,3,4,5][i])] [1]+'"/></svg>'+t+'</span>').join('')+'</div></div>').join('')
 const anchors=[...navigation.children]
 function updateCurrent(){
  const active=scrollY+innerHeight>=document.documentElement.scrollHeight-4?anchors.at(-1):anchors.filter(a=>$(a.hash).getBoundingClientRect().top<=118).pop()||anchors[0]
@@ -445,3 +445,48 @@ bindModal()
 
 
 })();
+
+// One viewport-sized layer keeps the same network behind each section.
+function networkSky(){
+ const canvas=document.querySelector('#networkSky'),ctx=canvas.getContext('2d')
+ let w,h,nodes=[],edges=[],frame,last=0,phase=0
+ function resize(){
+  w=innerWidth;h=innerHeight
+  const scale=Math.min(devicePixelRatio,1.6)
+  canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale)
+  ctx.setTransform(scale,0,0,scale,0,0)
+  let seed=351
+  function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+  const size=w<640?115:176
+  nodes=[];edges=[]
+  for(let x=-size/2;x<w+size/2;x+=size)for(let y=-size/2;y<h+size/2;y+=size){
+    nodes.push({x:x+rand()*size,y:y+rand()*size,p:rand()*6.28,r:rand(),depth:rand()})
+  }
+  nodes.forEach((a,i)=>nodes.slice(i+1).forEach(b=>{
+    const d=Math.hypot(a.x-b.x,a.y-b.y)
+    if(d<size*1.51&&rand()>.17)edges.push([a,b,.11+.24*(1-d/(size*1.51))])
+  }))
+  draw()
+ }
+ function draw(){
+  ctx.clearRect(0,0,w,h)
+  for(const n of nodes){n.u=n.x+16*Math.cos(phase+n.p);n.v=n.y+20*Math.sin(phase*.78+n.p*2)}
+  ctx.lineWidth=1
+  for(const [a,b,alpha] of edges){
+   ctx.strokeStyle='rgba(56,139,196,'+alpha*(.37+.65*a.depth)+')'
+   ctx.beginPath();ctx.moveTo(a.u,a.v);ctx.lineTo(b.u,b.v);ctx.stroke()
+  }
+  for(const n of nodes){
+   const hot=n.r>.85
+   ctx.shadowBlur=hot?9:0;ctx.shadowColor='#1ce6ff'
+   ctx.fillStyle=hot?'#63e9ffd9':n.depth>.55?'#649ac5a6':'#3583a288'
+   ctx.beginPath();ctx.arc(n.u,n.v,hot?2.6:1+n.depth,0,Math.PI*2);ctx.fill()
+  }
+  ctx.shadowBlur=0
+ }
+ function loop(t){if(t-last>40){phase+=Math.min(80,t-last)*.00024;last=t;draw()}frame=requestAnimationFrame(loop)}
+ function sync(){cancelAnimationFrame(frame);if(!document.hidden&&!document.querySelector('#home').classList.contains('paused'))frame=requestAnimationFrame(loop)}
+ resize();sync();addEventListener('resize',resize);document.addEventListener('visibilitychange',sync)
+ new MutationObserver(sync).observe(document.querySelector('#home'),{attributes:true,attributeFilter:['class']})
+}
+networkSky()
