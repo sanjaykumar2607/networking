@@ -549,3 +549,15 @@ body .mast{width:min(94%,1020px)}
 #home .heroRole{font-size:clamp(22px,2.55vw,37px)}
 #home .brief{font-size:clamp(15px,1.16vw,17px);max-width:54ch}
 
+
+/* Shared selection indicator follows the section in view. */
+.mast #navigation{isolation:isolate}
+@media(min-width:981px){.mast #navigation{position:relative;align-items:center}}
+.mast #navigation::before{content:"";position:absolute;left:0;top:0;pointer-events:none;z-index:-1;width:var(--pill-w,0);height:var(--pill-h,0);transform:translate3d(var(--pill-x,0),var(--pill-y,0),0);border-radius:99px;background:#fff;box-shadow:0 2px 9px #0002,0 0 18px #67dfff21;transition:transform .38s cubic-bezier(.22,.88,.28,1),width .34s ease,height .25s ease}
+body .mast #navigation a[aria-current]{background:transparent;color:#071428;font-weight:700}
+body .mast #navigation a[aria-current]::after{display:none}
+.mast #navigation a{transition:color .18s ease}
+.day body .mast #navigation::before{box-shadow:0 0 0 1px #bed8ed,0 3px 10px #163c6322}
+.day body .mast{background:#e8f1fbf7!important}
+@media(prefers-reduced-motion:reduce){.mast #navigation::before,.mast #navigation a{transition:none}}
+.day body .mast #navigation a[aria-current]{background:transparent;color:#071428}

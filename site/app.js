@@ -482,14 +482,37 @@ $('.domains').innerHTML=domains.map(([title,path,terms],i)=>'<div>'+skillIcon(['
 $('#labList').innerHTML=labOrder.slice(0,6).map(labRow).join('')
 $('#otherLabs').innerHTML=labOrder.slice(6).map(labRow).join('')
 
-const anchors=[...navigation.children]
+const anchors=[...navigation.querySelectorAll('a')]
+const sections=anchors.map(a=>$(a.hash))
+let currentLink,navFrame
 function updateCurrent(){
- const active=scrollY+innerHeight>=document.documentElement.scrollHeight-4?anchors.at(-1):anchors.filter(a=>$(a.hash).getBoundingClientRect().top<=118).pop()||anchors[0]
- for(const a of anchors)if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
+ const bottom=scrollY+innerHeight>=document.documentElement.scrollHeight-3
+ const line=Math.max(100,Math.min(320,innerHeight*.36))
+ const active=bottom?anchors.at(-1):anchors[sections.findLastIndex(s=>s.getBoundingClientRect().top<=line)]||anchors[0]
+ if(active!==currentLink){
+   currentLink?.removeAttribute('aria-current')
+   active.setAttribute('aria-current','location')
+   currentLink=active
+ }
+ if(!navigation.offsetWidth)return
+ const {left,top}=navigation.getBoundingClientRect(),r=active.getBoundingClientRect()
+ const values=[r.left-left+navigation.scrollLeft,r.top-top+navigation.scrollTop,r.width,r.height]
+ ;['--pill-x','--pill-y','--pill-w','--pill-h'].forEach((key,i)=>{
+   const val=values[i]+'px'
+   if(navigation.style.getPropertyValue(key)!==val)navigation.style.setProperty(key,val)
+ })
+}
+function queueNav(){
+ if(navFrame)return
+ navFrame=requestAnimationFrame(()=>{navFrame=0;updateCurrent()})
 }
 updateCurrent()
-addEventListener('scroll',updateCurrent,{passive:true})
-addEventListener('resize',updateCurrent)
+addEventListener('scroll',queueNav,{passive:true})
+addEventListener('resize',queueNav)
+document.fonts.ready.then(queueNav)
+const navObserver=new ResizeObserver(queueNav)
+;[navigation,...anchors,...sections].forEach(el=>navObserver.observe(el))
+new MutationObserver(updateCurrent).observe(navigation,{attributes:true,attributeFilter:['class']})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navigation.classList.contains('shown')){navigation.onclick();menu.focus()}})
 document.addEventListener('click',e=>{if(!e.target.closest('.mast'))navigation.onclick()})
 
