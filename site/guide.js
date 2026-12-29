@@ -52,54 +52,49 @@ function labSymbol(name){
  if(/LAN|Area|Branch|Source/.test(name))return 5
  return 7
 }
+const labMaps=[
+ ['PC1~Client|SW1~LAN|R1~Gateway|R2~Branch,ISP~Upstream|Server~Remote LAN','AB CDF','ABCE'],
+ ['PC1~Local LAN|R1~Area 1|R2~ABR|R3~ABR|R4~Area 2|PC2~Remote LAN','BC,CD,DE','EDCB,ABCDEF'],
+ ['PC1~LAN 1|R1~EIGRP|R2~Next hop|SW2~LAN 2|PC2~Host','CB','ABCDE'],
+ ['PC1~VLAN 10,PC2~VLAN 20|SW1~Access|SW2~802.1Q|R1~Gateway','AC,BC','CDE'],
+ ['PC1~Client|SW1~Access|SW2~Alternate,Po1~Two links|Core~Root bridge','BCE','ABDE'],
+ ['PC1~Client,PC2~Client|SW1~Access|R1~DHCP server','ACD,ACB','DCA','ACD,ACB','DCA'],
+ ['PC1~Client|SW1~Access|Resolver~Local DNS|DNS server~Authoritative','ABCD','DCBA'],
+ ['PC1~Client|SW1~Access|R1~Gateway|R2~Branch|PC2~Remote host','ABC','ABCDE'],
+ ['Host A~Sender|SW1~Access|Host B~Target,PC3~Same VLAN','ABC,ABD','CBA','ABC','CBA'],
+ ['Lab VM~Isolated|Inventory~Baseline|Review~Comparison|Report~Findings','AB','BCD'],
+ ['Windows~Endpoint|Security~Logon,Sysmon~Process|Viewer~Event logs','ABD','ACD'],
+ ['Windows~Event source|Forwarder~Collection|Index~Storage|Search~Event count|Dashboard~Review','ABC','CDE']
+]
 function showLab(x,related){
  const body=$('#labDetail')
- const [labels,tool,...steps]=labExamples[x.id],names=labels.split('|')
- 
- const tabs=$('#tabs')
- tabs.hidden=false
- tabs.replaceChildren()
- let at=0,anim
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
- const output=['Windows','Cisco IOS'].includes(tool)?'CLI output':'Output'
- body.innerHTML='<h2 id="heading">'+escapeText(x.title)+'</h2><p>'+x.tools.join(' · ')+' · '+(x.status==='completed'?'Completed':'Practising')+'</p><div id="walk"><div class="map"><div class="maphead">Lab flow <span>Illustration</span></div><svg viewBox="0 0 500 155" role="img" aria-label="'+names.join(' to ')+'"><defs><pattern id="mesh" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#223954"/></pattern></defs><rect width="500" height="155" fill="url(#mesh)"/><path d="M76 68H424" stroke="#345372" stroke-width="3"/><path id="routeLine" stroke="#51e7db" stroke-width="3" stroke-dasharray="6 6"/><circle id="signal" r="7" stroke="#43fcd8" stroke-width="4" fill="white"/>'+names.map((name,i)=>'<g class="labNode" transform="translate('+(76+i*174)+' 68)"><rect x="-33" y="-25" width="66" height="50" rx="13" fill="#102846" stroke="currentColor" stroke-width="2"/><path d="'+icons[labSymbol(name)]+'" transform="translate(-15 -15) scale(1.25)" stroke="currentColor" fill="none" stroke-width="1.6"/><text y="53" text-anchor="middle" fill="currentColor" font-size="17">'+name+'</text></g>').join('')+'</svg></div><div class="guide"><div class="maphead">Step by step <button id="run">Play</button></div><div id="stages"></div><p id="explain"></p></div></div><div id="story"></div><div id="console" hidden><div class="maphead">'+tool+' <span>Illustrative output</span></div><div id="screen"></div></div>'
+ const [,tool,...steps]=labExamples[x.id]
+ const n=window.PORTFOLIO.labs.findIndex(v=>v.id===x.id)
+ const [layout,...paths]=labMaps[n],id='lab-'+x.id
+ atlas[id]=[layout,...steps.map(([title,,desc],i)=>title+':'+paths[i]+':'+desc.replaceAll(':',' –'))]
+ const title=n>=9?'Workflow animation':'Network topology'
+ body.innerHTML='<div class="series">'+escapeText(x.category)+' · '+(x.status==='completed'?'Completed':'Practising')+'</div><h2>'+escapeText(x.title)+'</h2><div class="tech">'+x.tools.map(t=>'<span>'+escapeText(t)+'</span>').join('')+'</div><section class="study"><h3>'+title+'</h3><div id="atlas"></div></section><section class="study"><h3>STAR walkthrough</h3><div id="story"></div></section><section class="study"><h3>'+tool+' · '+(['Windows','Cisco IOS'].includes(tool)?'CLI output':'Example output')+'</h3><div id="console"><div class="maphead">Illustrative output · Select a step</div><div id="tabs"></div><div id="screen"></div></div></section>'
  const story=$('#story')
- story.innerHTML=[['Situation',x.situation],['Task',x.objective],['Action',x.points],['Result',x.outcome]].map(([title,s],i)=>'<div class="star"><span>'+title[0]+'</span><div><h3>'+title+(i===3&&x.status!=='completed'?' · Progress so far':'')+'</h3>'+(i===2?bullets(s):'<p>'+escapeText(s)+'</p>')+'</div></div>').join('')+(x.index!=null?'<button id="related">Explore project → '+window.PORTFOLIO.networkingProjects[x.index].title+'</button>':'')
+  story.innerHTML=[['Situation',x.situation],['Task',x.objective],['Action',x.points],['Result',x.outcome]].map(([title,s],i)=>'<div class="star"><span>'+title[0]+'</span><div><h3>'+title+(i===3&&x.status!=='completed'?' · Progress so far':'')+'</h3>'+(i===2?bullets(s):'<p>'+escapeText(s)+'</p>')+'</div></div>').join('')+(x.index!=null?'<button id="related">Explore project → '+window.PORTFOLIO.networkingProjects[x.index].title+'</button>':'')
  if($('#related'))$('#related').onclick=()=>{related(x.index)}
- const run=$('#run')
- function stop(){clearInterval(timer);timer=null;anim?.pause();run.textContent='Play'}
- stopFlow=stop
- function draw(n){
- at=n
- const [name,route,desc,cmd,raw,match,meaning]=steps[n],ids=[...route].map(Number)
- const start=76+174*ids[0],end=76+174*ids.at(-1)
- $('#routeLine').setAttribute('d','M'+start+' 68H'+end)
- all('.labNode').forEach((node,j)=>node.classList.toggle('on',ids.includes(j)))
- const dot=$('#signal')
- anim?.cancel()
- dot.setAttribute('cx',(start+end)/2);dot.setAttribute('cy',68)
- if(!reduced||timer)anim=dot.animate([{transform:'translateX('+((start-end)/2)+'px)'},{transform:'translateX('+((end-start)/2)+'px)'}],{duration:2200,iterations:timer?Infinity:1})
- all('#stages button').forEach((b,i)=>b.setAttribute('aria-pressed',n===i))
- $('#explain').innerHTML='<bdi>'+ids.map(i=>names[i]).join(' → ')+'</bdi>'+desc
- const prompt=tool==='Cisco IOS'?'Sanjay# ':tool==='Windows'?'C:\\Users\\Sanjay> ':''
+
+ const tabs=$('#tabs')
+ steps.forEach(([name,route,desc,cmd,raw,match,meaning],i)=>{
+ const b=document.createElement('button')
+ b.textContent=name
+ b.onclick=()=>{
+   Array.from(tabs.children).forEach(t=>t.setAttribute('aria-pressed',t===b))
+    const prompt=tool==='Cisco IOS'?'Sanjay# ':tool==='Windows'?'C:\\Users\\Sanjay> ':''
  $('#screen').innerHTML='<div class="termbar">'+tool+' · '+name+'<button id="wrap">Wrap lines</button></div><pre tabindex="0"><span>'+escapeText(prompt+cmd)+'</span>'+raw.split('|').map(l=>'<span class="'+(l.includes(match)?'key':'')+'">'+escapeText(l)+'</span>').join('')+'</pre><div class="reading"><bdi>What to look for</bdi>'+escapeText(meaning)+'</div>'
  $('#wrap').onclick=e=>e.target.textContent=$('#screen pre').classList.toggle('wrapped')?'Preserve columns':'Wrap lines'
  if(matchMedia('(max-width:760px)').matches)$('#wrap').click()
  }
- steps.forEach(([name],i)=>{let b=document.createElement('button');b.textContent='0'+(i+1)+'   '+name;b.onclick=()=>{stop();draw(i)};$('#stages').append(b)})
- function play(){timer=setInterval(()=>draw((at+1)%steps.length),7600);run.textContent='Pause';draw(at)}
- run.onclick=()=>timer?stop():play()
- ;['STAR walkthrough',output].forEach((title,i)=>{
- const b=document.createElement('button')
- b.textContent=title
- b.onclick=()=>{stop();story.hidden=!!i;$('#console').hidden=!i;Array.from(tabs.children).forEach(t=>t.setAttribute('aria-pressed',t===b));$('#modalBody').scrollTop=0}
  tabs.append(b)
  })
  tabs.firstChild.click()
- if(reduced)draw(0);else play()
- 
- body.scrollTop=0
+ animateCase({id,title:x.title,kind:'lab'})
 }
+
 icons.push('M12 8v5M3 17v-4h18v4M9 2h6v6H9zM1 17h5v5H1zM10 17h5v5h-5zM18 17h5v5h-5z','M4 6l6 6-6 6m9 0h8','M3 3h18v13H3zM12 16v5m-5 0h10')
 function caseTabs(project){
  const main=$('#modalBody'),hero=main.querySelector('.detail-hero')

@@ -56,7 +56,7 @@ function caseFrame(state,idx){
  animateCase(item)
 }
 
-function labModalHTML(){return '<div id="tabs"></div><div id="labDetail"></div>'}
+function labModalHTML(){return '<div class="studyInner" id="labDetail"></div>'}
 const labPhotos={
   "enterprise-switching": [
     [
@@ -250,7 +250,7 @@ function mountGallery(id){
  next.onclick=()=>show(1)
  toggle.onclick=()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden))}
  const heading=document.querySelector('#modalBody .studyInner h2')
- if(heading){wrapper.querySelector('button').textContent='Project Screenshots';document.querySelector('#modalBody #atlas').closest('.study').after(wrapper)}
+ if(heading){wrapper.querySelector('button').textContent=heading.closest('#labDetail')?'Lab Screenshots':'Project Screenshots';document.querySelector('#modalBody #atlas').closest('.study').after(wrapper)}
  else document.querySelector('#modalBody').prepend(wrapper)
  show(0)
 }
@@ -258,7 +258,7 @@ function mountGallery(id){
 
   function openModal(state) {
     if (!modalState) lastFocus=document.activeElement;endGuide();modalState = state;
-    const { type, item={} } = state;$('#modal').classList.toggle('fullcase',type==='project');
+    const { type, item={} } = state;$('#modal').classList.toggle('fullcase',type==='project'||type==='lab');
     $('#modalKicker').textContent = type === 'lab' ? 'Hands-on Lab'
       : type === 'project' ? (item.kindLabel || 'Project') : (state.kicker || 'Details');
     $('#modalBody').innerHTML = type === 'plain' ? state.html
@@ -408,12 +408,12 @@ function card(i){
 $('#featured').innerHTML=pick.map(card).join('')
 $('#remaining').innerHTML=[6,7,8,9].map(card).join('')
 const labTitles=['Static and default routes','OSPF neighbour states','EIGRP route selection','VLANs and trunking','EtherChannel and STP','DHCP lease lifecycle','DNS resolution','Troubleshooting a lost connection','ARP and ICMP in Wireshark','Lab device inventory','Windows event analysis','Security log review']
+const labOrder=[7,8,1,3,5,0,2,4,6,9,10,11]
 function labRow(i){
- return '<button class="exercise" data-lab="'+P.labs[i].id+'"><small>'+String(labOrder.indexOf(i)+1).padStart(2,'0')+'</small><span>'+labTitles[i]+(labPhotos[P.labs[i].id]?'<i class="photoCount">'+labPhotos[P.labs[i].id].length+' captures</i>':'')+'</span>'+(P.labs[i].status==='completed'?'':'<em>In progress</em>')+icon('external')+'</button>'
+ const x=P.labs[i],done=x.status==='completed'
+ const mark=['route','network','route','layers','link','server','globe','radar','wave','monitor','log','shield'][i]
+ return '<button class="labTile" data-lab="'+x.id+'"><span class="caseTop">'+symbol(mark,20)+'<small>'+esc(x.category)+'</small></span><strong class="caseName">'+esc(labTitles[i])+'</strong><span class="caseText">'+esc(x.objective)+'</span><span class="caseTags">'+x.tools.map(t=>'<span>'+esc(t)+'</span>').join('')+'</span><span class="caseLevel '+(done?'':'practice')+'">'+(done?'Completed':'Practising')+' · '+x.points.length+' activities</span><span class="caseLink">View Lab Details ↗<small>'+(labPhotos[x.id]?labPhotos[x.id].length+' images':'')+'</small></span></button>'
 }
-const chosen=[7,8,1,3,5],labOrder=[...chosen,0,2,4,6,9,10,11]
-$('#labList').innerHTML=chosen.map(labRow).join('')
-$('#otherLabs').innerHTML=P.labs.map((_,i)=>chosen.includes(i)?'':labRow(i)).join('')
 $('#courseList').innerHTML=[3,0,1,2,5].map(i=>{
  const c=window.CERTIFICATES[i]
  return '<div><img width="54" height="34" loading="lazy" src="'+esc(c.logo)+'" alt=""><span>'+esc(c.title)+'</span><small>'+esc(c.issuer)+'</small>'+(c.verifyUrl?'<a href="'+esc(c.verifyUrl)+'" target="_blank" rel="noopener">View badge ↗</a>':'')+'</div>'
@@ -433,7 +433,23 @@ const domains=[
  ['Tools & troubleshooting','M3 3h18v18H3zM6 8l4 4-4 4m7 0h5','GNS3|Cisco Packet Tracer|Wireshark|Ping & traceroute|Splunk|Sysmon'],
  ['Operating Systems','M3 3h18v14H3zM12 17v4M7 21h10','Windows|Linux|Cisco IOS']
 ]
-$('.domains').innerHTML=domains.map(([title,path,terms])=>'<div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="'+path+'"/></svg><h3>'+title+'</h3><div>'+terms.split('|').map((t,i)=>'<span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="'+domains[({DNS:0,DHCP:3,ARP:3,ICMP:0,Windows:5,Linux:4,Wireshark:1,GNS3:5,VLANs:2,Subnetting:2}[t]??[2,1,0,3,4,5][i])] [1]+'"/></svg>'+t+'</span>').join('')+'</div></div>').join('')
+const shapes={
+ network:'M9 2h6v6H9zM12 8v5M5 16v-3h14v3M2 16h6v6H2zM16 16h6v6h-6z',
+ route:'M7 5h10a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h10M7 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M21 19a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ layers:domains[2][1],server:domains[3][1],monitor:domains[5][1],globe:domains[0][1],arrows:domains[1][1],
+ terminal:'M4 6l6 6-6 6m9 0h8',turn:'M5 3v9a3 3 0 0 0 3 3h12m-5-5 5 5-5 5',
+ grid:'M3 3h18v18H3zM12 3v18M3 12h18',branch:'M6 3v18M6 14q11 0 11-8M14 3h6v4h-6z',
+ link:'M10 7H7a5 5 0 0 0 0 10h3M14 7h3a5 5 0 0 1 0 10h-3M7 12h10',
+ wave:'M2 12h5l3-9 4 18 3-9h5',shield:'M12 2 4 5v7q0 6 8 10 8-4 8-10V5Z',log:'M5 2h10l4 4v16H5zM8 10h8m-8 4h8m-8 4h5',
+ radar:'M12 2a10 10 0 1 0 10 10M12 7a5 5 0 1 0 5 5M12 12 21 3',
+ windows:'M3 4l8-1v8H3zM14 3l7-1v9h-7zM3 14h8v7l-8-1zM14 14h7v8l-7-1z'}
+const symbol=(name,size=16)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="'+shapes[name]+'"/></svg>'
+const marks={'OSI Model':'layers','TCP/IP':'arrows','IPv4 & IPv6':'globe',Subnetting:'grid','LAN/WAN':'network','Static Routing':'turn','Default Routing':'turn',OSPF:'route','Multi-Area OSPF':'network','EIGRP & BGP basics':'route',VLANs:'layers',Trunking:'link','Inter-VLAN Routing':'route','STP/RSTP':'branch',EtherChannel:'link','LACP / PAgP':'link',DNS:'globe',DHCP:'server','NAT / PAT':'arrows',ARP:'log',ICMP:'radar','HSRP / VRRP':'shield',GNS3:'monitor','Cisco Packet Tracer':'network',Wireshark:'wave','Ping & traceroute':'radar',Splunk:'terminal',Sysmon:'log',Windows:'windows',Linux:'terminal','Cisco IOS':'server'}
+$('.domains').innerHTML=domains.map(([title,path,terms],i)=>'<div>'+symbol(['network','route','layers','server','terminal','monitor'][i],24)+'<h3>'+title+'</h3><div>'+terms.split('|').map(t=>'<span>'+symbol(marks[t])+t+'</span>').join('')+'</div></div>').join('')
+
+$('#labList').innerHTML=labOrder.slice(0,6).map(labRow).join('')
+$('#otherLabs').innerHTML=labOrder.slice(6).map(labRow).join('')
+
 const anchors=[...navigation.children]
 function updateCurrent(){
  const active=scrollY+innerHeight>=document.documentElement.scrollHeight-4?anchors.at(-1):anchors.filter(a=>$(a.hash).getBoundingClientRect().top<=118).pop()||anchors[0]
