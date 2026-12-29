@@ -7,13 +7,13 @@ const atlas={
 'ACK:FEA,FEB,FEC,FED:The router confirms the leases. The client address labels show the example assignments.',
 'Local traffic:AEG,BEH:Clients reach the server and printer through the switch without using the gateway.'],
 'enterprise-switching':[
-'PC 1~VLAN 10,PC 2~VLAN 10|SW1~Access|SW2~Access|R1~802.1Q,Server~VLAN 20,IP phone~Voice VLAN',
+'PC 1~VLAN 10,PC 2~VLAN 10|SW1~Access|SW2~Access|R1~802.1Q,Server~VLAN 20,Server 2~VLAN 20',
 'Access:AC,BC:Untagged user traffic enters VLAN 10.',
 'LACP:ACDE,BCDE:Two physical links form one logical channel. A given flow uses one member.',
 'Routing:EDF,EDG:R1 routes between VLANs and sends the frames back over the tagged trunk.',
 'Return:FDE,EDCA:Server replies follow the gateway back to the user VLAN.'],
 'campus-network':[
-'PC 1~Floor 1,PC 2~Floor 2,PC 3~Floor 3|SW1~Floor 1,SW2~Floor 2,SW3~Floor 3|R1~Distribution,R2~Distribution|Core~Backbone|Server~Services',
+'PC 1~Floor 1,PC 2~Floor 2,Host~Data centre|SW1~Floor 1,SW2~Floor 2,SW3~Floor 3|DS1~Distribution,DS2~Distribution|Core~Backbone|Server~Services',
 'Normal path:ADGIJ,BEGIJ,CFHIJ:Each floor has two uplinks. The selected gateway forwards traffic to the services network.',
 'OSPF:GH,HG:Distribution routers exchange routing information.',
 'Uplink failure:ADHIJ,BEHIJ,CFGIJ:Alternate uplinks carry traffic after convergence. This illustrates the redundant design.'],
@@ -99,7 +99,7 @@ function animateCase(p){
  'M-20 17V-16H20V17ZM-11 9V-1M0 9V-10M11 9V-5'
  ]
  const box=$('#atlas')
- const role=n=>academic?9:/^(SW|Core)/.test(n)?2:/^(R\d|CE|PE|P$|Edge|Gateway|HQ router|BR router|NAT|Route)/.test(n)?3:/^(ISP|Internet|WAN|IGW)/.test(n)?4:/^(Primary|Backup|Priority|Standard)/.test(n)?5:n==='Firewall'?6:/phone/i.test(n)?7:/^AP/.test(n)?8:/^(PC|Laptop|Admin|Remote PC|Windows)/.test(n)?0:1
+ const role=n=>academic?9:/^(SW|DS|Core)/.test(n)?2:/^(R\d|CE|PE|P$|Edge|Gateway|HQ router|BR router|NAT|Route)/.test(n)?3:/^(ISP|Internet|WAN|IGW)/.test(n)?4:/^(Primary|Backup|Priority|Standard)/.test(n)?5:n==='Firewall'?6:/phone/i.test(n)?7:/^AP/.test(n)?8:/^(PC|Laptop|Admin|Remote PC|Windows)/.test(n)?0:1
  const nodeSVG=nodes.map(({x,y,name,sub},i)=>{
  const k=role(name),color=['#9caeff','#ffc378','#61e1bf','#58cfff','#a99aff','#89afcf','#f68c9d','#68e3c1','#44ddd3','#9bb2ff'][k]
  return '<g class="device" transform="translate('+x+' '+y+')" color="'+color+'"><rect x="-36" y="-29" width="72" height="58" rx="'+(k===3?28:13)+'" stroke="currentColor" stroke-width="1.6" fill="#10253b"/><path d="'+art[k]+'" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="none"/><text y="49">'+name+'</text><text class="subtext" y="67">'+sub+'</text></g>'

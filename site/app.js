@@ -8,7 +8,7 @@
   for(const group of Object.values(P.securityGalleries))group.splice(0,group.length,...group.filter(g=>!g.src.includes('project-thumbnail')))
   P.cybersecurityProjects[0].points=['Reviewed captured lab traffic','Compared TCP, UDP, DNS, ARP and ICMP records']
   
-  const RESUME_URL = P.profile.resume.file;
+  
   const $ = (sel, root = document) => root.querySelector(sel);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -25,8 +25,8 @@ function projectModalHTML(p,items){
  const checks=arr=>'<div class="criteria">'+arr.map(t=>'<p><span>'+(planned?'○':'✓')+'</span>'+esc(t)+'</p>').join('')+'</div>'
  const pills=a=>'<div class="tech">'+[...new Set(a.filter(Boolean))].map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'
  const ids=atlas[p.id][0].split(/[|,]/).length
- const tags=[...(p.technologies||[]),...(d.protocols||[]),...(d.tools||[])]
- let html='<div class="studyInner"><div class="series">Project '+serial+' · '+esc(group)+'</div><h2>'+esc(p.title)+'</h2><div class="meta">'+(p.id==='multi-area-ospf'?'':'')+'<span>Category · '+esc(meta)+'</span><span>'+ids+(academic?' workflow stages':' topology nodes')+'</span><span class="'+(planned?'planned':'complete')+'">'+(planned?'Planned design':'Completed')+'</span></div>'+pills(p.technologies||d.tools)
+ const primaryTags=p.id==='banking-wan-lan'?['VLANs','DHCP','Static routing','WAN']:p.technologies||d.tools;const tags=[...primaryTags,...(d.protocols||[]),...(d.tools||[])].filter(t=>p.id!=='banking-wan-lan'||!/default routing/i.test(t))
+ let html='<div class="studyInner"><div class="series">Project '+serial+' · '+esc(group)+'</div><h2>'+esc(p.title)+'</h2><div class="meta">'+(p.id==='multi-area-ospf'?'':'')+'<span>Category · '+esc(meta)+'</span><span>'+ids+(academic?' workflow stages':' topology nodes')+'</span><span class="'+(planned?'planned':'complete')+'">'+(planned?'Planned design':'Completed')+'</span></div>'+pills(primaryTags)
  html+=section('Project Objective',prose(d.objective))
  html+=section('Problem Statement','<div class="compare"><div><strong>The Problem</strong><p>'+esc(d.problem)+'</p></div><span>→</span><div><strong>'+(planned?'Proposed Solution':'The Solution')+'</strong><p>'+esc(d.solution)+'</p></div></div>')
  html+=section(academic?'Model Workflow':'Network Topology','<div id="atlas"></div><p class="caption">Illustrative '+(academic?'model pipeline':'topology')+' · '+(planned?'Proposed design. Testing is pending.':'Animated paths explain the design. They are not live captures.')+'</p>')
@@ -39,11 +39,10 @@ function projectModalHTML(p,items){
  html+=section(planned?'Expected Outcomes':'Key Outcomes',checks(d.outcomes))
  if(d.concept?.steps)html+=section(d.concept.title,prose(d.concept.intro)+tiles(d.concept.steps))
  const commands=tasks.filter(t=>t.cmd)
- if(commands.length&&!traffic)html+=section(planned?'Proposed Commands':'Configuration Commands','<div class="workgrid snippets">'+commands.map(t=>'<div><strong>'+esc(t.title)+'</strong><pre tabindex="0">'+esc(t.cmd)+'</pre></div>').join('')+'</div>')
+ if(commands.length&&!traffic)html+=section(planned?'Proposed Commands':'Configuration Examples','<div class="workgrid snippets">'+commands.map(t=>'<div><strong>'+esc(t.title)+'</strong><pre tabindex="0">'+esc(t.cmd)+'</pre></div>').join('')+'</div>')
  if(projects.some(v=>v.id===p.id))html+=section('Reading the CLI Output','<div id="console"></div>')
  const gallery=P.securityGalleries[p.id]||[]
  if(gallery.length)html+=section('Illustrative Lab Views','<div class="examples">'+gallery.map(g=>'<figure><img loading="lazy" src="assets/'+esc(g.src)+'" alt="'+esc(g.caption)+'"><figcaption>'+esc(g.caption)+'</figcaption></figure>').join('')+'</div>')
- if(!gallery.length&&d.screenshots?.length)html+=section(planned?'Planned Screenshots':'Project Screenshots','<p class="caption">Capture checklist · Original screenshots have not been attached.</p><div class="shots">'+d.screenshots.map(s=>'<div><span>▧</span>'+esc(s.label)+'<code>'+esc(s.file)+'</code></div>').join('')+'</div>')
  if(d.learnings?.length)html+=section(planned?'Learning Goals':'Key Learnings','<div class="lessons">'+d.learnings.map(t=>'<div><strong>'+esc(t.title)+'</strong><p>'+esc(t.text)+'</p></div>').join('')+'</div>')
  return html+'</div>'
 }
@@ -157,23 +156,44 @@ const menu=$('#hamburger'),navigation=$('#navigation')
 menu.onclick=()=>menu.setAttribute('aria-expanded',navigation.classList.toggle('shown'))
 navigation.onclick=()=>{navigation.classList.remove('shown');menu.setAttribute('aria-expanded',false)}
 function miniature(i){
- const [layout,...stages]=atlas[network[i].id]
- const cols=layout.split('|').map(c=>c.split(','))
- const nodes=cols.flatMap((col,x)=>col.map((label,y)=>({name:label.split('~')[0],x:29+x*302/(cols.length-1),y:80+(y-(col.length-1)/2)*Math.min(66,116/Math.max(1,col.length-1))})))
- const paths=new Set()
- for(const s of stages)for(const route of s.split(':')[1].split(',')){
-  const r=route.trim()
-  for(let n=1;n<r.length;n++)paths.add([r[n-1],r[n]].sort().join(''))
+ const palette=['#60e7d5','#89baff','#c4a4ff','#ffba79']
+ const line=(path,c=0,dash='')=>'<path d="'+path+'" stroke="'+palette[c]+'" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>'
+ const text=(x,y,t,c=0,size=11)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Jet, monospace" font-size="'+size+'" fill="'+palette[c]+'">'+t+'</text>'
+ const box=(x,y,w,h,c=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="'+palette[c]+'" fill-opacity=".065" stroke="'+palette[c]+'" stroke-opacity=".55"/>'
+ const router=(x,y,c=0)=>'<g transform="translate('+x+' '+y+')"><circle r="17" stroke="'+palette[c]+'" stroke-width="1.6" fill="#102541"/>'+line('M-10 0H10M0 -10V10M-6 -4L-10 0 -6 4M6 -4L10 0 6 4M-4 -6L0 -10 4 -6M-4 6L0 10 4 6',c)+'</g>'
+ const sw=(x,y,c=0)=>'<g transform="translate('+x+' '+y+')"><rect x="-29" y="-12" width="58" height="24" rx="4" fill="#102541" stroke="'+palette[c]+'"/>'+line('M-20 0h40',c,'4 3')+'</g>'
+ const arrow=(a,b,y,c)=>line('M'+a+' '+y+'H'+b+'l'+(a<b?-6:6)+' -4',c)+line('M'+b+' '+y+'l'+(a<b?-6:6)+' 4',c)
+ const panel=(x,y,w,t,c)=>box(x,y,w,28,c)+text(x+w/2,y+18,t,c)
+ let art=''
+ switch(i){
+ case 0:
+ art=text(57,23,'CLIENT')+text(301,23,'DHCP',1)+line('M57 33V145M301 33V145',1,'3 5')
+ ;['Discover','Offer','Request','ACK'].forEach((t,j)=>{const y=52+j*30;art+=arrow(j%2?301:57,j%2?57:301,y,j%2)+text(180,y-5,t,j%2)})
+ break
+ case 1:
+ art=panel(18,22,88,'VLAN 10',1)+panel(254,22,88,'VLAN 20',2)+line('M62 50V95M298 50V95',1)+line('M91 90H269M91 100H269')+sw(62,95,1)+sw(298,95,2)+text(180,77,'LACP · Po1')+text(180,132,'802.1Q trunk',1)
+ break
+ case 2:
+ art=text(180,17,'DISTRIBUTION',1)+line('M111 46H249',1)
+ ;[60,180,300].forEach((x,j)=>{art+=line('M111 46L'+x+' 108L249 46',j)+sw(x,108,j)+text(x,140,'Floor '+(j+1),j)})
+ art+=router(111,46,1)+router(249,46,1);break
+ case 3:
+ art=panel(9,28,117,'192.168.10.10',1)+panel(9,101,117,'192.168.10.11',1)+line('M126 42L180 79 126 115M180 79H233')+router(180,79)+panel(233,65,120,'203.0.113.1',0)+text(180,122,'PAT');break
+ case 4:
+ art=box(12,22,104,112,1)+box(120,22,120,112,0)+box(244,22,104,112,2)+text(64,44,'AREA 1',1)+text(180,44,'AREA 0')+text(296,44,'AREA 2',2)+line('M54 84H306')+line('M143 84V111H217V84',1,'4 4')+router(54,84,1)+router(143,84)+router(217,84)+router(306,84,2);break
+ case 5:
+ art=text(180,22,'VIRTUAL IP · 192.168.10.254',1)+line('M74 64L180 122',0)+line('M286 64L180 122',2,'4 4')+router(74,64)+router(286,64,2)+sw(180,122,1)+text(65,109,'Active')+text(295,109,'Standby',2);break
+ case 6:
+ art=line('M60 79V47H300V79',0)+line('M60 79V111H300V79',2)+router(60,79)+router(300,79,2)+text(180,35,'IPv4 · 10.0.0.0/30')+text(180,135,'IPv6 · 2001:db8:12::/64',2);break
+ case 7:
+ art=box(12,26,102,108,1)+box(246,26,102,108,3)+text(63,50,'AS 65001',1)+text(297,50,'AS 65002',3)+arrow(84,276,81,1)+arrow(276,84,99,3)+router(63,90,1)+router(297,90,3)+text(180,66,'eBGP',0);break
+ case 8:
+ art=box(84,20,192,117,2)+text(180,41,'MPLS CORE',2)+line('M37 81H323',1)
+ ;['CE1','PE1','P','PE2','CE2'].forEach((t,j)=>{art+=router(36+j*72,81,j===0||j===4?0:2)+text(36+j*72,120,t,1)});break
+ case 9:
+ art=box(14,25,94,115,0)+box(252,25,94,115,1)+text(61,48,'HQ')+text(299,48,'BRANCH',1)+line('M62 115V79H299V115',0)+router(62,79)+router(299,79,1)+sw(62,116)+sw(299,116,1)+panel(136,65,88,'WAN',2);break
  }
- const wires=[...paths].map(k=>{
- const [a,b]=[...k].map(c=>nodes[c.charCodeAt(0)-65])
- return '<path d="M'+a.x+' '+a.y+'L'+b.x+' '+b.y+'" stroke="currentColor" opacity=".65" stroke-width="1.8"/>'
- }).join('')
- const equipment=nodes.map(({name,x,y})=>{
- const glyph=/^(PC|Web|Server|Printer|IP phone)/.test(name)?'M-7 -5H7V4H-7ZM0 4V7M-4 7H4':/^SW/.test(name)?'M-8 -4H8V4H-8ZM-4 -2V2M0 -2V2M4 -2V2':'M-9 0H9M0 -8V8M-6 -3L-9 0 -6 3M6 -3L9 0 6 3'
- return '<g transform="translate('+x+' '+y+')"><circle r="18" fill="currentColor" opacity=".13"/><circle r="13" fill="#102942" stroke="currentColor" stroke-width="1.5"/><path stroke="#e5fcff" stroke-width="1.4" d="'+glyph+'" fill="none"/></g>'
- }).join('')
- return '<svg class="mini" viewBox="0 0 360 160" aria-hidden="true">'+wires+equipment+'</svg>'
+ return '<svg class="mini" viewBox="0 0 360 160" aria-hidden="true">'+art+'</svg>'
 }
 
 function card(i){
@@ -201,10 +221,12 @@ $('#main').addEventListener('click',e=>{
  if(item)openModal({type:isLab?'lab':'project',items,item})
 })
 const domains=[
- ['Routing','M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4','IPv4 / IPv6|OSPF|BGP|Static routing'],
+ ['Networking fundamentals','M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M2 12h20M12 2Q3 12 12 22Q21 12 12 2','OSI model|TCP/IP|IPv4 & IPv6|Subnetting'],
+ ['Routing','M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4','Static routes|OSPF|BGP|EIGRP basics'],
  ['Switching','M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5','VLANs|STP / RSTP|EtherChannel|802.1Q'],
  ['Network services','M3 3h18v7H3zM3 14h18v7H3zM6 6h2M6 17h2','DHCP|DNS|NAT / PAT|HSRP / VRRP'],
- ['Diagnostics','M3 3h18v18H3zM6 8l4 4-4 4m7 0h5','Wireshark|Cisco IOS|GNS3|Packet Tracer']
+ ['Tools & troubleshooting','M3 3h18v18H3zM6 8l4 4-4 4m7 0h5','Wireshark|GNS3|Packet Tracer|Ping & traceroute'],
+ ['Operating systems','M3 3h18v14H3zM12 17v4M7 21h10','Windows|Linux|Cisco IOS']
 ]
 $('.domains').innerHTML=domains.map(([title,path,terms])=>'<div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="'+path+'"/></svg><h3>'+title+'</h3><div>'+terms.split('|').map(t=>'<span>'+t+'</span>').join('')+'</div></div>').join('')
 const anchors=[...navigation.children]
