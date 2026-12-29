@@ -347,7 +347,7 @@ trigger.onclick=()=>{
  $('#state').textContent=backup?'Backup route active':'Primary route active'
 }
 function motion(paused){
- art.classList.toggle('still',paused)
+ art.classList.toggle('still',paused);document.getElementById('home').classList.toggle('paused',paused)
  $('#pauseSim').textContent=paused?'▶':'Ⅱ'
  $('#pauseSim').setAttribute('aria-label',paused?'Play animation':'Pause animation')
 }
@@ -399,7 +399,7 @@ function miniature(i){
 
 function card(i){
  const [title,desc,topic]=notes[i]
- return '<button class="caseCard" data-project="'+network[i].id+'"><span class="illustration">'+miniature(i)+(labPhotos[network[i].id]?'<em class="photoTag">Lab screenshots</em>':'')+'</span><span class="cardBody"><small>'+esc(topic)+'</small><strong>'+esc(title)+'</strong><span>'+esc(desc)+'</span><b>View project '+icon('arrow')+'</b></span></button>'
+ return '<button class="caseCard" data-project="'+network[i].id+'"><span class="illustration">'+miniature(i)+(labPhotos[network[i].id]?'<em class="photoTag">'+labPhotos[network[i].id].length+' screenshots</em>':'')+'</span><span class="cardBody"><small>'+esc(topic)+'</small><strong>'+esc(title)+'</strong><span>'+esc(desc)+'</span><b>View project '+icon('arrow')+'</b></span></button>'
 }
 $('#featured').innerHTML=pick.map(card).join('')
 $('#remaining').innerHTML=[2,3,6,9].map(card).join('')
