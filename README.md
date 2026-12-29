@@ -1,24 +1,26 @@
-# network-portfolio · Sanjay Kumar Tummala
+# Network Portfolio · Sanjay Kumar Tummala
 
-[Download ZIP](https://github.com/sanjaykumar2607/networking/archive/refs/heads/main.zip) · [Live portfolio](https://sanjaykumar2607.github.io/networking/) · [Projects](https://sanjaykumar2607.github.io/networking/#projects) · [Labs](https://sanjaykumar2607.github.io/networking/#labs) · [Resume](https://drive.google.com/file/d/1HjS7RgU5bsmbgRA_WjlezK-vCQRtqi5F/view)
+[View live portfolio](https://sanjaykumar2607.github.io/network-portfolio/) · [Download source ZIP](https://github.com/sanjaykumar2607/network-portfolio/archive/refs/heads/main.zip)
 
-I build simulated networks in GNS3 and Cisco Packet Tracer. I use Cisco IOS commands and Wireshark captures to check how traffic moves and what changes when a link fails.
+I build simulated campus and branch networks in GNS3 and Cisco Packet Tracer. To check how a network behaves, I compare Cisco IOS routing tables and interface states with the packets a client actually sends and receives.
+
+**10 completed simulations** · **12 lab exercises** · **9 planned projects**
 
 ## Selected projects
 
-| Project | What I checked |
-| --- | --- |
-| Enterprise DHCP | Matched client leases to router bindings and the four DHCP messages in Wireshark. |
-| Enterprise switching | Checked VLAN trunks, spanning-tree port roles and LACP bundles. |
-| Multi-area OSPF | Compared neighbor states, inter-area routes and next hops after a link outage. |
-| Gateway redundancy | Tested client connectivity during HSRP and VRRP role changes. |
-| Banking WAN/LAN | Traced traffic from branch networks to the head office. |
+| Scenario | What I tested | What to look for |
+| --- | --- | --- |
+| Multi-area OSPF | Took a link down and compared next hops after convergence | Neighbor states and inter-area routes |
+| Enterprise switching | Checked VLAN trunks, spanning-tree roles and LACP bundles | Which links forward traffic and which prevent loops |
+| DHCP address management | Matched a client lease to the router binding table | Discover, Offer, Request and Acknowledge in Wireshark |
+| Gateway redundancy | Checked HSRP and VRRP role changes during failover | Client connectivity through the virtual gateway |
+| Banking WAN/LAN | Traced traffic from branch LANs to the head office | Default routes and hop-by-hop reachability |
 
-The portfolio covers **10 completed simulations**, **9 planned projects** and **12 lab exercises**. Select **View All Projects** to expand the initial nine cards. Animated diagrams and sample CLI output illustrate the scenarios. Lab captures are linked separately where available.
+Open **Projects** and select **View Details** to explore the topology and verification steps. **View All Projects** expands the first nine cards into the complete catalog. Planned work is labeled separately. Animated diagrams and example CLI output illustrate each scenario. Original lab captures appear where available.
 
 ## Download and edit
 
-1. [Download the source ZIP](https://github.com/sanjaykumar2607/networking/archive/refs/heads/main.zip) and extract it. Open `networking-main/index.html` in a browser. No package installation or build step is required.
+1. [Download the source ZIP](https://github.com/sanjaykumar2607/networking/archive/refs/heads/main.zip) and extract it. Open `network-portfolio-main/index.html` in a browser. No package installation or build step is required.
 2. Open the extracted folder in VS Code or another text editor. Change a heading in `index.html`, save it, then refresh the browser.
 3. For a local web server, run `python -m http.server 8000 --bind 127.0.0.1` from the folder containing `index.html` and visit [localhost:8000](http://localhost:8000).
 
