@@ -459,3 +459,23 @@ main>section .kicker:before{display:none!important}
   #main > section { --beam-width:89%; }
   #main > section::before { height:18px; }
 }
+
+body{background:#060b17}
+#networkSky{opacity:.14}
+body .mast{position:fixed;left:50%;transform:translateX(-50%);top:18px;margin:0;width:min(94%,960px)}
+.mast .identity{display:none}
+.mast #navigation a[aria-current]{background:none;color:white}
+.mast #navigation a[aria-current]:after{display:block;top:-7px;bottom:auto;background:linear-gradient(90deg,#1ac6ee,#547aff);height:3px}
+#main #home{position:relative;overflow:hidden;background:radial-gradient(ellipse at 74% 50%,#06213480,transparent 57%),linear-gradient(120deg,#03091b,#020612 55%,#010712)}
+#heroNet{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.83;mask-image:linear-gradient(90deg,#0007,#0005 32%,#000 66%)}
+#home .lead{position:relative;display:flex;min-height:100svh;width:84%;max-width:1450px;padding:112px 0 100px}
+#home .introCopy{width:100%;max-width:590px}
+.heroRole{width:fit-content;color:#96abc3;letter-spacing:.21em;font:700 12px/1.75 var(--sans);letter-spacing:.21em;text-transform:uppercase;padding-bottom:6px;border-bottom:2px solid #03c8fd}
+#home .lead h1{font-size:clamp(46px,5.45vw,90px);font-weight:800;line-height:1.12;letter-spacing:-.035em;margin:30px 0;background:linear-gradient(115deg,#f8fbff,#a9bacf);background-clip:text;color:transparent}
+#home .brief{max-width:560px;font:500 clamp(16px,1.38vw,21px)/1.85 var(--sans);color:#afbed2;margin:0}
+#skyPause{position:absolute;right:26px;bottom:26px;width:36px;height:36px;border-radius:50%;background:#0c1729;border:1px solid #23405e;color:#a1c4d5;font-size:14px}
+#labs .demo{max-width:660px;margin:0 auto 34px}
+.demo summary{text-align:center;color:#94e0f6;cursor:pointer;padding:12px}
+.demo .sim{width:100%;margin-top:14px}
+@media(max-width:980px){.mast .identity{display:flex}.mast #navigation a[aria-current]:after{display:none}.mast #navigation a[aria-current]{background:#103349}}
+@media(max-width:650px){#home .lead{width:91%;padding:100px 0 80px}#home .lead h1{font-size:10vw;margin:22px 0}.heroRole{font-size:11px;letter-spacing:.18em}#home .brief{font-size:15px;line-height:1.82}#heroNet{mask-image:linear-gradient(#000,#0005 41%,#0004 65%,#000)}body .mast{top:10px}}
