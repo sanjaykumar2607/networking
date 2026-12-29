@@ -231,7 +231,7 @@ function mountGallery(id){
  if(!list)return
  const wrapper=document.createElement('section')
  wrapper.className='captures'
- wrapper.innerHTML='<div class="captureHead"><button class="toggleShots" aria-expanded="true">View Lab Screenshots</button><small>Related training · Google Drive</small></div><div class="drivePanel"><a class="shotLink" target="_blank" rel="noopener noreferrer"><img referrerpolicy="no-referrer" alt=""><span>Open original ↗</span></a><div class="shotBar"><button aria-label="Previous screenshot">←</button><div aria-live="polite"></div><button aria-label="Next screenshot">→</button></div></div>'
+ wrapper.innerHTML='<div class="captureHead"><button class="toggleShots" aria-expanded="true">View Lab Gallery</button><small>Related training · Google Drive</small></div><div class="drivePanel"><a class="shotLink" target="_blank" rel="noopener noreferrer"><img referrerpolicy="no-referrer" alt=""><span>Open original ↗</span></a><div class="shotBar"><button aria-label="Previous image">←</button><div aria-live="polite"></div><button aria-label="Next image">→</button></div></div>'
  const [toggle,prev,next]=wrapper.querySelectorAll('button')
  const link=wrapper.querySelector('a'),img=link.querySelector('img'),panel=wrapper.querySelector('.drivePanel')
  let pos=0
@@ -250,7 +250,7 @@ function mountGallery(id){
  next.onclick=()=>show(1)
  toggle.onclick=()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden))}
  const heading=document.querySelector('#modalBody .studyInner h2')
- if(heading){wrapper.querySelector('button').textContent=heading.closest('#labDetail')?'Lab Screenshots':'Project Screenshots';document.querySelector('#modalBody #atlas').closest('.study').after(wrapper)}
+ if(heading){wrapper.querySelector('button').textContent=heading.closest('#labDetail')?'Lab Gallery':'Project Gallery';document.querySelector('#modalBody #atlas').closest('.study').after(wrapper)}
  else document.querySelector('#modalBody').prepend(wrapper)
  show(0)
 }
@@ -336,8 +336,8 @@ $('#compose').href='mailto:'+profile.email
 $('#linkedin').href=profile.linkedin
 $('#copyMail').onclick=async e=>{
  let b=e.currentTarget
- try{await navigator.clipboard.writeText(profile.email);b.textContent='Copied ✓'}catch{let t=document.createElement('textarea');t.value=profile.email;document.body.append(t);t.select();b.textContent=document.execCommand('copy')?'Copied ✓':'Select email to copy';t.remove()}
- setTimeout(()=>b.textContent='Copy email',2400)
+ try{await navigator.clipboard.writeText(profile.email);b.textContent='Copied'}catch{let t=document.createElement('textarea');t.value=profile.email;document.body.append(t);t.select();b.textContent=document.execCommand('copy')?'Copied ✓':'Select email to copy';t.remove()}
+ setTimeout(()=>b.textContent='Copy',2400)
 }
 const art=$('#fabric'),trigger=$('#switchRoute')
 trigger.onclick=()=>{
@@ -403,7 +403,7 @@ function card(i){
  const p=network[i], tags=i===9?['WAN','VLAN','DHCP','Static routing']:p.technologies.slice(0,4)
  const level=P.networkingLevels.find(l=>l.level===p.level).name
  const mark='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><path d="'+['M9 2h6v6H9zM12 8v5M5 16v-3h14v3M2 16h6v6H2zM16 16h6v6h-6z','M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4','M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5','M3 3h18v7H3zM3 14h18v7H3zM6 6h2M6 17h2'][symbols[i]]+'"/></svg>'
- return '<button class="caseCard" data-project="'+p.id+'"><span class="caseTop">'+mark+'<small>'+categories[i]+'</small></span><strong class="caseName">'+esc(p.title)+'</strong><span class="caseText">'+esc(notes[i][1])+'</span><span class="caseTags">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</span><span class="illustration">'+miniature(i)+'</span><span class="caseLevel">Completed · Level '+p.level+' · '+esc(level)+'</span><span class="caseLink">View Details ↗ <small>'+(labPhotos[p.id]?labPhotos[p.id].length+' screenshots':'')+'</small></span></button>'
+ return '<button class="caseCard" data-project="'+p.id+'"><span class="caseTop">'+mark+'<small>'+categories[i]+'</small></span><strong class="caseName">'+esc(p.title)+'</strong><span class="caseText">'+esc(notes[i][1])+'</span><span class="caseTags">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</span><span class="illustration">'+miniature(i)+'</span><span class="caseLevel">Completed · Level '+p.level+' · '+esc(level)+'</span><span class="caseLink">View Details ↗ </span></button>'
 }
 $('#featured').innerHTML=pick.map(card).join('')
 $('#remaining').innerHTML=[6,7,8,9].map(card).join('')
@@ -412,7 +412,7 @@ const labOrder=[7,8,1,3,5,0,2,4,6,9,10,11]
 function labRow(i){
  const x=P.labs[i],done=x.status==='completed'
  const mark=['route','network','route','layers','link','server','globe','radar','wave','monitor','log','shield'][i]
- return '<button class="labTile" data-lab="'+x.id+'"><span class="caseTop">'+symbol(mark,20)+'<small>'+esc(x.category)+'</small></span><strong class="caseName">'+esc(labTitles[i])+'</strong><span class="caseText">'+esc(x.objective)+'</span><span class="caseTags">'+x.tools.map(t=>'<span>'+esc(t)+'</span>').join('')+'</span><span class="caseLevel '+(done?'':'practice')+'">'+(done?'Completed':'Practising')+' · '+x.points.length+' activities</span><span class="caseLink">View Lab Details ↗<small>'+(labPhotos[x.id]?labPhotos[x.id].length+' images':'')+'</small></span></button>'
+ return '<button class="labTile" data-lab="'+x.id+'"><span class="caseTop">'+symbol(mark,20)+'<small>'+esc(x.category)+'</small></span><strong class="caseName">'+esc(labTitles[i])+'</strong><span class="caseText">'+esc(x.objective)+'</span><span class="caseTags">'+x.tools.map(t=>'<span>'+esc(t)+'</span>').join('')+'</span><span class="caseLevel '+(done?'':'practice')+'">'+(done?'Completed':'Practising')+' · '+x.points.length+' activities</span><span class="caseLink">View Lab Details ↗</span></button>'
 }
 $('#courseList').innerHTML=[3,0,1,2,5].map(i=>{
  const c=window.CERTIFICATES[i]
@@ -637,3 +637,12 @@ function animateHero(){
  resizeCanvas();draw();sync()
 }
 animateHero()
+
+for(const group of document.querySelectorAll('details.other')){
+ group.addEventListener('toggle',()=>{
+   if(!group.open)return
+   const first=group.querySelector('button')
+   first.focus({preventScroll:true})
+   first.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ })
+}
