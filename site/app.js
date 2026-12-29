@@ -17,7 +17,7 @@ let modalState=null,lastFocus;
 function projectModalHTML(p,items){
  const d=DETAILS[p.id],index=items.indexOf(p),planned=p.status==='planned',academic=p.kind==='academic',net=p.kind==='networking',traffic=p.id==='traffic-analysis'
  const group=P.networkingLevels.find(l=>l.level===p.level)?.name||p.kindLabel
- const category=['Network Services','Switching','Campus Design','NAT / PAT','Dynamic Routing','High Availability','IPv6','BGP','MPLS','WAN / LAN','Access Control','VPN','Network Security','Monitoring','Automation','Wireless LAN','Cloud Networking','Quality of Service','Voice over IP'][network.indexOf(p)]
+ const category=categories[network.indexOf(p)]
  const serial=String(index+1).padStart(2,'0')
  const meta=net?category:(academic?(index?'Deep Learning':'Machine Learning'):traffic?'Packet Analysis':'Security Monitoring')
  const section=(title,inner)=>'<section class="study"><h3>'+esc(title)+'</h3>'+inner+'</section>'
@@ -26,21 +26,21 @@ function projectModalHTML(p,items){
  const pills=a=>'<div class="tech">'+[...new Set(a.filter(Boolean))].map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'
  const ids=atlas[p.id][0].split(/[|,]/).length
  const primaryTags=p.id==='banking-wan-lan'?['VLANs','DHCP','Static routing','WAN']:p.technologies||d.tools;const tags=[...primaryTags,...(d.protocols||[]),...(d.tools||[])].filter(t=>p.id!=='banking-wan-lan'||!/default routing/i.test(t))
- let html='<div class="studyInner"><div class="series">Project '+serial+' · '+esc(group)+'</div><h2>'+esc(p.title)+'</h2><div class="meta">'+(p.id==='multi-area-ospf'?'':'')+'<span>Category · '+esc(meta)+'</span><span>'+ids+(academic?' workflow stages':' topology nodes')+'</span><span class="'+(planned?'planned':'complete')+'">'+(planned?'Planned design':'Completed')+'</span></div>'+pills(primaryTags)
+ let html='<div class="studyInner"><div class="series">Project '+serial+' · '+esc(group)+'</div><h2>'+esc(p.title)+'</h2><div class="meta">'+(p.id==='multi-area-ospf'?'':'')+'<span>Category · '+esc(meta)+'</span><span>'+ids+(academic?' workflow stages':' topology nodes')+'</span><span class="'+(planned?'planned':'complete')+'">'+(planned?'Planned design':'Completed')+'</span></div>'+'<p class="caseLead">'+esc(notes[network.indexOf(p)][1])+'</p>'
+ html+=section(academic?'Model Workflow':'Network Topology','<div id="atlas"></div><p class="caption">Illustrative '+(academic?'model pipeline':'topology')+' · '+(planned?'Proposed design. Testing is pending.':'Animated paths explain the design. They are not live captures.')+'</p>')
+ html+=section('Tools Used',pills(d.tools))
  html+=section('Project Objective',prose(d.objective))
  html+=section('Problem Statement','<div class="compare"><div><strong>The Problem</strong><p>'+esc(d.problem)+'</p></div><span>→</span><div><strong>'+(planned?'Proposed Solution':'The Solution')+'</strong><p>'+esc(d.solution)+'</p></div></div>')
- html+=section(academic?'Model Workflow':'Network Topology','<div id="atlas"></div><p class="caption">Illustrative '+(academic?'model pipeline':'topology')+' · '+(planned?'Proposed design. Testing is pending.':'Animated paths explain the design. They are not live captures.')+'</p>')
+
  html+=section('Technical Architecture',prose(d.architecture))+section(academic?'Tools & Methods':'Technologies & Protocols',pills(tags))
  let tasks=d.tasks||P.academicDetails[p.id]?.sections.find(s=>s.type==='steps')?.items||[]
  if(traffic)tasks=tasks.slice(0,3)
- const tiles=a=>'<div class="workgrid">'+a.map((t,i)=>'<div><span>'+(i+1)+'</span><div><strong>'+esc(t.title)+'</strong><p>'+esc(t.text)+'</p></div></div>').join('')+'</div>'
+ const tiles=a=>'<div class="workgrid">'+a.map((t,i)=>'<div><span>'+(i+1)+'</span><div><strong>'+esc(t.title)+'</strong><p>'+esc(t.text)+'</p>'+(t.cmd?'<pre tabindex="0">'+esc(t.cmd)+'</pre>':'')+'</div></div>').join('')+'</div>'
  if(tasks.length)html+=section(planned?'Planned Configuration':academic?'Model Development':'Configuration Tasks',tiles(tasks))
  html+=section(planned?'Verification Plan':'Verification & Testing',checks(d.verification))
  html+=section(planned?'Expected Outcomes':'Key Outcomes',checks(d.outcomes))
  if(d.concept?.steps)html+=section(d.concept.title,prose(d.concept.intro)+tiles(d.concept.steps))
- const commands=tasks.filter(t=>t.cmd)
- if(commands.length&&!traffic)html+=section(planned?'Proposed Commands':'Configuration Examples','<div class="workgrid snippets">'+commands.map(t=>'<div><strong>'+esc(t.title)+'</strong><pre tabindex="0">'+esc(t.cmd)+'</pre></div>').join('')+'</div>')
- if(projects.some(v=>v.id===p.id))html+=section('Reading the CLI Output','<div id="console"></div>')
+ if(projects.some(v=>v.id===p.id))html+=section('Configuration Commands & CLI Output','<div id="console"></div>')
  const gallery=P.securityGalleries[p.id]||[]
  if(gallery.length)html+=section('Illustrative Lab Views','<div class="examples">'+gallery.map(g=>'<figure><img loading="lazy" src="assets/'+esc(g.src)+'" alt="'+esc(g.caption)+'"><figcaption>'+esc(g.caption)+'</figcaption></figure>').join('')+'</div>')
  if(d.learnings?.length)html+=section(planned?'Learning Goals':'Key Learnings','<div class="lessons">'+d.learnings.map(t=>'<div><strong>'+esc(t.title)+'</strong><p>'+esc(t.text)+'</p></div>').join('')+'</div>')
@@ -250,7 +250,7 @@ function mountGallery(id){
  next.onclick=()=>show(1)
  toggle.onclick=()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden))}
  const heading=document.querySelector('#modalBody .studyInner h2')
- if(heading)heading.after(wrapper)
+ if(heading){wrapper.querySelector('button').textContent='Project Screenshots';document.querySelector('#modalBody #atlas').closest('.study').after(wrapper)}
  else document.querySelector('#modalBody').prepend(wrapper)
  show(0)
 }
@@ -314,7 +314,7 @@ function mountGallery(id){
 
   
 const profile=P.profile,network=P.networkingProjects.filter(p=>p.status==='completed')
-const pick=[4,0,1,5,7,8],ordered=[...pick,2,3,6,9].map(i=>network[i])
+const pick=[0,1,2,3,4,5],ordered=[...pick,6,7,8,9].map(i=>network[i])
 const notes=[
 ['DHCP address management','Traced the four-message lease exchange and checked that dynamic leases stayed clear of static devices.','DHCP · DORA'],
 ['Enterprise switching','Separated user and server VLANs, bundled uplinks with LACP and checked trunk membership.','VLAN · STP · LACP'],
@@ -397,12 +397,16 @@ function miniature(i){
  return '<svg class="mini" viewBox="0 0 360 160" aria-hidden="true">'+art+'</svg>'
 }
 
+const categories=['Network Services','Switching','Campus Design','NAT / PAT','Dynamic Routing','High Availability','IPv6','BGP','MPLS','WAN / LAN','Access Control','VPN','Network Security','Monitoring','Automation','Wireless LAN','Cloud Networking','Quality of Service','Voice over IP']
+const symbols=[3,2,0,1,1,2,0,1,2,3]
 function card(i){
- const [title,desc,topic]=notes[i]
- return '<button class="caseCard" data-project="'+network[i].id+'"><span class="illustration">'+miniature(i)+(labPhotos[network[i].id]?'<em class="photoTag">'+labPhotos[network[i].id].length+' screenshots</em>':'')+'</span><span class="cardBody"><small>'+esc(topic)+'</small><strong>'+esc(title)+'</strong><span>'+esc(desc)+'</span><b>View project '+icon('arrow')+'</b></span></button>'
+ const p=network[i], tags=i===9?['WAN','VLAN','DHCP','Static routing']:p.technologies.slice(0,4)
+ const level=P.networkingLevels.find(l=>l.level===p.level).name
+ const mark='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><path d="'+['M9 2h6v6H9zM12 8v5M5 16v-3h14v3M2 16h6v6H2zM16 16h6v6h-6z','M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4','M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5','M3 3h18v7H3zM3 14h18v7H3zM6 6h2M6 17h2'][symbols[i]]+'"/></svg>'
+ return '<button class="caseCard" data-project="'+p.id+'"><span class="caseTop">'+mark+'<small>'+categories[i]+'</small></span><strong class="caseName">'+esc(p.title)+'</strong><span class="caseText">'+esc(notes[i][1])+'</span><span class="caseTags">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</span><span class="illustration">'+miniature(i)+'</span><span class="caseLevel">Completed · Level '+p.level+' · '+esc(level)+'</span><span class="caseLink">View Details ↗ <small>'+(labPhotos[p.id]?labPhotos[p.id].length+' screenshots':'')+'</small></span></button>'
 }
 $('#featured').innerHTML=pick.map(card).join('')
-$('#remaining').innerHTML=[2,3,6,9].map(card).join('')
+$('#remaining').innerHTML=[6,7,8,9].map(card).join('')
 const labTitles=['Static and default routes','OSPF neighbour states','EIGRP route selection','VLANs and trunking','EtherChannel and STP','DHCP lease lifecycle','DNS resolution','Troubleshooting a lost connection','ARP and ICMP in Wireshark','Lab device inventory','Windows event analysis','Security log review']
 function labRow(i){
  return '<button class="exercise" data-lab="'+P.labs[i].id+'"><small>'+String(labOrder.indexOf(i)+1).padStart(2,'0')+'</small><span>'+labTitles[i]+(labPhotos[P.labs[i].id]?'<i class="photoCount">'+labPhotos[P.labs[i].id].length+' captures</i>':'')+'</span>'+(P.labs[i].status==='completed'?'':'<em>In progress</em>')+icon('external')+'</button>'
