@@ -314,7 +314,7 @@ function mountGallery(id){
 
   
 const profile=P.profile,network=P.networkingProjects
-const pick=[0,1,2,3,4,5],ordered=network
+const pick=[0,1,2,3,4,5,6,7,8],ordered=network
 const descriptions=[
   "Automated IPv4 address allocation and traced the DHCP lease lifecycle from Discover to ACK in Wireshark.",
   "Segmented users and servers with VLANs, configured trunks and inter-VLAN routing, and tested redundant links with STP and EtherChannel.",
@@ -432,7 +432,7 @@ function card(i){
  return '<button class="caseCard" data-project="'+p.id+'"><span class="caseTop">'+mark+'<small>'+categories[i]+'</small></span><strong class="caseName">'+esc(p.title)+'</strong><span class="caseText">'+esc(descriptions[i])+'</span><span class="caseTags">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</span><span class="illustration">'+miniature(i)+'</span><span class="caseLevel'+(planned?' practice':'')+'">'+(planned?'Planned · Networking Project':'Completed · Level '+p.level+' · '+esc(level))+'</span><span class="caseLink">View Details ↗ </span></button>'
 }
 $('#featured').innerHTML=pick.map(card).join('')
-$('#remaining').innerHTML=[6,7,8,9].map(card).join('')
+$('#remaining').innerHTML=[9].map(card).join('')
 $('#plannedList').innerHTML=network.map((p,i)=>p.status==='planned'?card(i):'').join('')
 const labTitles=['Static and default routes','OSPF neighbour states','EIGRP route selection','VLANs and trunking','EtherChannel and STP','DHCP lease lifecycle','DNS resolution','Troubleshooting a lost connection','ARP and ICMP in Wireshark','Lab device inventory','Windows event analysis','Security log review']
 const labOrder=[7,8,1,3,5,0,2,4,6,9,10,11]
