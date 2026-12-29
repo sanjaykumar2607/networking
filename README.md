@@ -1,7 +1,13 @@
-# Sanjay Kumar | Network engineering portfolio
+# Sanjay Kumar | Network Engineer
 
-[Open the website](https://sanjaykumar2607.github.io/networking/)
+[Visit the portfolio](https://sanjaykumar2607.github.io/networking/)
 
-Open index.html directly or serve this directory as a static site. No build step required.
+Open index.html directly or serve this directory as a static site. No build step is needed.
 
-The current renderer, profile and course data are in site/. The project walkthroughs use content.js and walk.js. Lab examples are in site/guide.js. The diagrams and annotated outputs illustrate lab concepts. Planned designs are marked separately. Resume and credential documents are hosted externally.
+The home page includes an illustrated failover simulation, six selected networking projects, four further case studies and twelve lab exercises. Topologies and CLI examples are illustrative. The resume opens on Google Drive.
+
+- index.html and site/front.css contain the homepage structure and styles.
+- site/app.js renders cards and manages case study navigation.
+- site/topology.js and site/guide.js drive the interactive walkthroughs.
+- site/data.js, content.js and site/details-core.js hold project and profile notes.
+- Manrope and JetBrains Mono are served locally under the included font licenses.
