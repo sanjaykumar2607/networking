@@ -568,3 +568,18 @@ body .mast #navigation a[aria-current]::after{display:none}
 #modal .captures .shotLink img[hidden]{display:none}
 #modal .captures .shotBar{display:grid;grid-template-columns:auto 1fr auto;align-items:center}
 @media(max-width:600px){#modal .captures .shotLink img{height:clamp(170px,53vw,310px)}}
+
+#about h2{text-align:center;margin:0 0 clamp(28px,4vw,52px)}
+#about .profile{align-items:start;gap:5%;grid-template-columns:1.2fr 1fr}
+#about .profile p:first-child{margin-top:0;font-weight:600;font-size:18px;line-height:1.7}
+#about .profile b,#about svg{display:inline-block;color:#55dafa;background:#169ccc12;border:1px solid #209dc966;padding:10px 15px;border-radius:30px;font:13px var(--mono);margin-top:20px}
+#main #about .profileFacts{display:grid;gap:14px;background:none;padding:0;border:none;box-shadow:none}
+#about .profileFacts>div{position:relative;padding:19px 18px 19px 78px;background:#0b1526;border:1px solid #21324b;border-radius:16px;line-height:1.5;gap:5px}
+#about .profileFacts span{font-size:15px}
+#about svg{position:absolute;left:18px;top:18px;width:43px;height:43px;box-sizing:border-box;margin:0;padding:10px;border-radius:13px}
+#about .profileFacts>div:first-child svg{color:#ffc453}
+#about .profileFacts>div:nth-child(3) svg{color:#a89bfd}
+#about .profileFacts>div:last-child svg{color:#ff7289}
+.day #about .profileFacts>div{background:white;border-color:#d4e2ed}
+.day #main #about svg,.day #about b{color:#006784}
+@media(max-width:850px){#about .profile{grid-template-columns:1fr;gap:26px}#about .profileFacts>div{padding-left:70px}#about svg{left:12px}}
