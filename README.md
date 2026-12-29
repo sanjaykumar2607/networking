@@ -1,4 +1,4 @@
-# Sanjay Kumar Tummala · Network Engineering
+# network-portfolio · Sanjay Kumar Tummala
 
 [Download ZIP](https://github.com/sanjaykumar2607/networking/archive/refs/heads/main.zip) · [Live portfolio](https://sanjaykumar2607.github.io/networking/) · [Projects](https://sanjaykumar2607.github.io/networking/#projects) · [Labs](https://sanjaykumar2607.github.io/networking/#labs) · [Resume](https://drive.google.com/file/d/1HjS7RgU5bsmbgRA_WjlezK-vCQRtqi5F/view)
 
