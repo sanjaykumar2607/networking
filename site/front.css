@@ -479,3 +479,54 @@ body .mast{position:fixed;left:50%;transform:translateX(-50%);top:18px;margin:0;
 .demo .sim{width:100%;margin-top:14px}
 @media(max-width:980px){.mast .identity{display:flex}.mast #navigation a[aria-current]:after{display:none}.mast #navigation a[aria-current]{background:#103349}}
 @media(max-width:650px){#home .lead{width:91%;padding:100px 0 80px}#home .lead h1{font-size:10vw;margin:22px 0}.heroRole{font-size:11px;letter-spacing:.18em}#home .brief{font-size:15px;line-height:1.82}#heroNet{mask-image:linear-gradient(#000,#0005 41%,#0004 65%,#000)}body .mast{top:10px}}
+
+#networkFilm,#home .shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#home .shade{background:linear-gradient(90deg,#020617f2,#020617b3 50%,#02061766)}
+#heroNet{mask-image:none;opacity:1}
+body .mast{width:min(94%,1020px)}
+.mast .identity{display:flex}
+#themeSwitch{display:grid;place-items:center;border:1px solid #34445d;border-radius:50%;background:#111e34;color:#f0f7ff;width:42px;height:42px;cursor:pointer;flex-shrink:0}
+#themeSwitch svg{width:22px;height:22px}
+#themeSwitch:hover{border-color:#51d9ed}
+.moon,.day .sun{display:none}.day .moon{display:block}
+#home .introCopy{max-width:760px}
+.location{color:#b5c7de;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.location i{width:8px;height:8px;border-radius:50%;background:#5aead4;box-shadow:0 0 14px #1eddbc}
+#home .lead h1{font-size:clamp(44px,7vw,110px);line-height:1.06;letter-spacing:-.06em;margin:24px 0 10px}
+#home .heroRole{font:650 clamp(25px,3vw,43px)/1.24 var(--sans);letter-spacing:-.035em;color:#67e4f4;text-transform:none;border:none;padding:0;margin:0 0 22px}
+#home .brief{font-size:clamp(16px,1.34vw,20px);line-height:1.7;color:#c1cee1}
+#home .ctas{margin-top:32px;display:flex;gap:14px}
+#home .action{min-height:50px;min-width:148px;border-radius:28px;justify-content:center}
+#home .resume{background:#0d182bbf;border:1px solid #53667c;color:white}
+.day body{background:#f1f6fc;color:#102642}
+.day body .mast{background:#fffffff2!important;border-color:#ccdaea;box-shadow:0 8px 32px #29446616}
+.day .mast #navigation,.day .mast #navigation a,.day #hamburger,.day .identity svg{color:#29405c}
+.day #navigation.shown,.day #themeSwitch,.day #skyPause{background:white;color:#173a59;border-color:#bcd0de}
+.day .mast #navigation a[aria-current]{color:#006985;background:#ddf4fb}
+.day #main #home{background:#cfe9fa}
+.day #home .shade{background:linear-gradient(95deg,#f5fafffa,#e2f5fbe8 48%,#c9eef474)}
+.day #home .lead h1{background:none;color:#0a2140}
+.day #home .heroRole,.day #main .kicker,.day #labs .demo summary{color:#036986}
+.day #home .brief,.day .location,.day #main .profile p:not(.kicker),.day .journey time,.day .end,.day .end a{color:#314d68}
+.day #home .primary{background:#006980;color:white}
+.day #home .resume{background:#fff;color:#11334f;border-color:#bdcede}
+.day #main h2{background:none;color:#0c2543}
+.day #main .profileFacts,.day #main #skills .domains>div:nth-child(n),.day #main #courseList>div,.day .entry,.day #main .other summary{background:#fff;color:#15304b;border-color:#cfdeed;box-shadow:0 8px 25px #2549740c}
+.day #main #skills .domains>div:nth-child(n) span{background:#eaf2fa;color:#203e5c;border-color:#dae6ef}
+.day #main #skills .domains span .glyph{color:#086584}
+.day #main .profileFacts small,.day #main #courseList a,.day .entry small,.day .entry a,.day #main .journey .action{color:#006784}
+.day #main .profileFacts span,.day #main #courseList small,.day .entry p,.day .entry b{color:#405977}
+.day .profileFacts>div+div{border-color:#dbe6f3}
+.day #main #contact .bound{background:#0c2037;color:white}
+.day #main #contact h2,.day #main #contact .kicker{color:white}
+.day #main .labTile,.day #main .caseCard,.day #main .sim{color:#edf5ff}
+@media(max-width:980px){#themeSwitch{margin-left:auto;width:36px;height:36px}}
+@media(max-width:600px){#home .lead h1{font-size:12vw}#home .action{min-width:0;flex:1;padding:0 10px;font-size:14px}#home .ctas{flex-wrap:nowrap;gap:10px}.location{font-size:12px}#home .shade{background:#020617b8}.day #home .shade{background:#edfbffe0}}
+#home .lead h1{word-spacing:.08em;letter-spacing:-.05em}
+.day #main #projects .caseCard,.day #main #labs .labTile{background:white;border-color:#bed3e6;box-shadow:0 8px 24px #24497512}
+.day #main .caseName{color:#0c2341}
+.day #main .caseText,.day #main .caseLevel{color:#445e78}
+.day #main .caseTop small,.day #main .caseTags span,.day #main .caseTop svg{background:#edf5fb;color:#154e6e;border-color:#d3e2f1}
+.day #main .caseLink,.day #main .caseLink small{color:#006687;border-color:#d8e7f2}
+.day #main .profileFacts strong,.day #main .entry h3,.day #main #skills .domains h3,.day #main #courseList span{color:#132a45}
+.day #main #skills .domains>div:nth-child(n) span .glyph{color:#145a79}

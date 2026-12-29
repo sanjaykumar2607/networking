@@ -543,54 +543,97 @@ function networkSky(){
 }
 networkSky()
 
+
 function animateHero(){
- const canvas=document.getElementById('heroNet'),ctx=canvas.getContext('2d'),button=document.getElementById('skyPause')
- let width,height,nodes,links,stars,frame,last=0,t=0,visible=true,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
- function layout(){
-   width=canvas.clientWidth;height=canvas.clientHeight
-   const scale=Math.min(devicePixelRatio,2)
-   canvas.width=width*scale;canvas.height=height*scale;ctx.setTransform(scale,0,0,scale,0,0)
-   let seed=73
-   const rand=()=>((seed=seed*16807%2147483647)/2147483647)
-   stars=Array.from({length:Math.round(width*height/7600)},()=>[rand()*width,rand()*height,rand()*2+.4])
-   nodes=Array.from({length:width<640?41:85},(_,i)=>({x:width*(i%3?rand()*1.2-.1:.6+rand()*.47),y:height*(rand()*1.24-.12),phase:rand()*6.28,z:rand(),i}))
-   links=[]
-   for(const n of nodes){
-     const close=nodes.filter(m=>m!==n).sort((a,b)=>Math.hypot(a.x-n.x,a.y-n.y)-Math.hypot(b.x-n.x,b.y-n.y))
-     for(const m of close.slice(0,4))if(!links.some(([a,b])=>a===m&&b===n))links.push([n,m])
-   }
-   draw()
- }
+ const canvas=document.querySelector('#heroNet'),ctx=canvas.getContext('2d'),video=document.querySelector('#networkFilm'),control=document.querySelector('#skyPause'),theme=document.querySelector('#themeSwitch')
+ let particles=[],frame,visible=true,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+ class Particle {
+
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(59, 130, 246, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        const resizeCanvas = () => {
+            canvas.width = canvas.clientWidth;
+            canvas.height = canvas.clientHeight;
+            initParticles();
+        };
+
+        const initParticles = () => {
+            particles = [];
+            const numParticles = Math.floor((canvas.width * canvas.height) / 15000);
+            for (let i = 0; i < numParticles; i++) {
+                particles.push(new Particle());
+            }
+        };
+
+        const drawConnections = () => {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 120) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(59, 130, 246, ${0.1 * (1 - distance / 120)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+        };
+
+        
  function draw(){
-  ctx.clearRect(0,0,width,height)
-  for(const [x,y,r] of stars){ctx.fillStyle='rgba(58,140,255,'+(.38+.2*Math.sin(t+x))+')';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
-  for(const n of nodes){n.u=n.x+29*Math.cos(t*.7+n.phase);n.v=n.y+23*Math.sin(t+n.phase)}
-  for(const [a,b] of links){
-   const wide=a.z>.84
-   ctx.lineWidth=wide?3.6:1;ctx.strokeStyle=wide?'#16cace18':'rgba(34,195,214,'+(.08+.26*b.z)+')'
-   ctx.beginPath();ctx.moveTo(a.u,a.v);ctx.lineTo(b.u,b.v);ctx.stroke()
-  }
-  for(const n of nodes){
-   const x=n.u,y=n.v
-   if(n.z>.76){
-    const r=n.z>.94?46:18,grad=ctx.createRadialGradient(x,y,0,x,y,r)
-    grad.addColorStop(0,'#32e7dc88');grad.addColorStop(.36,'#05bdb54a');grad.addColorStop(1,'#04a8a900')
-    ctx.fillStyle=grad;ctx.fillRect(x-r,y-r,r*2,r*2)
-   }
-   ctx.strokeStyle='#41dbdf9c';ctx.lineWidth=1.4;ctx.fillStyle='#58d9e2a3';ctx.beginPath()
-   if(n.i%7===0){ctx.arc(x,y,10,0,7);ctx.stroke();ctx.font='14px Arial';ctx.textAlign='center';ctx.fillText('@',x,y+4)}
-   else if(n.i%9===0){ctx.strokeRect(x-10,y-7,20,14);ctx.moveTo(x-10,y-7);ctx.lineTo(x,y+1);ctx.lineTo(x+10,y-7);ctx.stroke()}
-   else{ctx.arc(x,y,1+n.z*2,0,7);ctx.fill()}
-  }
+   ctx.clearRect(0,0,canvas.width,canvas.height)
+   particles.forEach(p=>{p.update();p.draw()})
+   drawConnections()
  }
- function tick(time){if(time-last>40){t+=Math.min(time-last,80)*.00038;last=time;draw()}frame=requestAnimationFrame(tick)}
+ function loop(){draw();frame=requestAnimationFrame(loop)}
  function sync(){
-  cancelAnimationFrame(frame)
-  button.textContent=paused?'▶':'Ⅱ';button.setAttribute('aria-label',(paused?'Play':'Pause')+' background animation')
-  if(!paused&&visible&&!document.hidden)frame=requestAnimationFrame(tick)
+   cancelAnimationFrame(frame)
+   control.textContent=paused?'▶':'Ⅱ'
+   control.setAttribute('aria-label',(paused?'Play':'Pause')+' background animation')
+   if(paused||!visible||document.hidden){video.pause();return}
+   video.muted=true;video.play().catch(()=>{});loop()
  }
- button.onclick=()=>{paused=!paused;sync()}
+ function setTheme(light){
+   document.documentElement.classList.toggle('day',light)
+   theme.title=light?'Switch to dark theme':'Switch to light theme'
+   theme.setAttribute('aria-label',theme.title)
+ }
+ let light=false
+ try{light=localStorage.getItem('portfolio-theme')==='light'}catch{}
+ setTheme(light)
+ theme.onclick=()=>{light=!light;setTheme(light);try{localStorage.setItem('portfolio-theme',light?'light':'dark')}catch{}}
+ control.onclick=()=>{paused=!paused;sync()}
+ new ResizeObserver(()=>{resizeCanvas();draw()}).observe(canvas)
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas)
- new ResizeObserver(layout).observe(canvas);document.addEventListener('visibilitychange',sync);layout();sync()
+ document.addEventListener('visibilitychange',sync)
+ resizeCanvas();draw();sync()
 }
 animateHero()
