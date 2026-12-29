@@ -439,3 +439,23 @@ main>section .kicker:before{display:none!important}
 #main #skills .domains>div:nth-child(n)>.glyph{width:52px;height:52px;background:#10283a;border:1px solid #1d546d;border-radius:16px;padding:13px}
 #main #skills .domains>div:nth-child(n) span{max-width:100%;font-size:13px;padding:8px 11px;gap:8px;border-radius:8px;color:#a9c0de}
 #main #skills .domains>div:nth-child(n){min-width:0}
+
+/* Tapered light between portfolio sections */
+#main > section { position:relative; --beam-width:min(78%, 930px); }
+#main > section::before, #main > section::after {
+  content:""; position:absolute; top:0; left:50%; transform:translate(-50%,-50%);
+  width:var(--beam-width); pointer-events:none;
+}
+#main > section::before {
+  height:26px;
+  background:radial-gradient(ellipse at center, #39e2ff36, #228de516 36%, transparent 70%);
+}
+#main > section::after {
+  height:2px;
+  background:linear-gradient(90deg,transparent,#428dd77a 19%,#4bd8ffde 42%,#d4fcff 50%,#4bd8ffde 58%,#428dd77a 81%,transparent);
+  clip-path:polygon(0 50%,48% 0,52% 0,100% 50%,52% 100%,48% 100%);
+}
+@media(max-width:640px){
+  #main > section { --beam-width:89%; }
+  #main > section::before { height:18px; }
+}
