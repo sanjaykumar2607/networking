@@ -1,6 +1,6 @@
 # Network Portfolio · Sanjay Kumar Tummala
 
-[View live portfolio](https://sanjaykumar2607.github.io/network-portfolio/) · [Download source ZIP](https://github.com/sanjaykumar2607/network-portfolio/archive/refs/heads/main.zip)
+[View live portfolio](https://sanjaykumar2607.github.io/networkportfolio/) · [Download source ZIP](https://github.com/sanjaykumar2607/networkportfolio/archive/refs/heads/main.zip)
 
 I build simulated campus and branch networks in GNS3 and Cisco Packet Tracer. To check how a network behaves, I compare Cisco IOS routing tables and interface states with the packets a client actually sends and receives.
 
@@ -20,7 +20,7 @@ Open **Projects** and select **View Details** to explore the topology and verifi
 
 ## Download and edit
 
-1. [Download the source ZIP](https://github.com/sanjaykumar2607/networking/archive/refs/heads/main.zip) and extract it. Open `network-portfolio-main/index.html` in a browser. No package installation or build step is required.
+1. [Download the source ZIP](https://github.com/sanjaykumar2607/networking/archive/refs/heads/main.zip) and extract it. Open `networkportfolio-main/index.html` in a browser. No package installation or build step is required.
 2. Open the extracted folder in VS Code or another text editor. Change a heading in `index.html`, save it, then refresh the browser.
 3. For a local web server, run `python -m http.server 8000 --bind 127.0.0.1` from the folder containing `index.html` and visit [localhost:8000](http://localhost:8000).
 
