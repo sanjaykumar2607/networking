@@ -142,7 +142,7 @@ $('#copyMail').onclick=async e=>{
 const art=$('#fabric'),trigger=$('#switchRoute')
 trigger.onclick=()=>{
  const backup=art.classList.toggle('failover')
- trigger.textContent=backup?'Restore primary link':'Simulate link failure'
+ trigger.textContent=backup?'Restore link':'Test failover'
  trigger.setAttribute('aria-pressed',backup)
  $('#state').textContent=backup?'Backup route active':'Primary route active'
 }
@@ -191,7 +191,7 @@ $('#labList').innerHTML=chosen.map(labRow).join('')
 $('#otherLabs').innerHTML=P.labs.map((_,i)=>chosen.includes(i)?'':labRow(i)).join('')
 $('#courseList').innerHTML=[3,0,1,2,5].map(i=>{
  const c=window.CERTIFICATES[i]
- return '<div><span>'+esc(c.title)+'</span><small>'+esc(c.issuer)+'</small>'+(c.verifyUrl?'<a href="'+esc(c.verifyUrl)+'" target="_blank" rel="noopener">View badge ↗</a>':'')+'</div>'
+ return '<div><img width="54" height="34" loading="lazy" src="'+esc(c.logo)+'" alt=""><span>'+esc(c.title)+'</span><small>'+esc(c.issuer)+'</small>'+(c.verifyUrl?'<a href="'+esc(c.verifyUrl)+'" target="_blank" rel="noopener">View badge ↗</a>':'')+'</div>'
 }).join('')
 $('#main').addEventListener('click',e=>{
  const t=e.target.closest('[data-project],[data-lab]')
@@ -200,6 +200,24 @@ $('#main').addEventListener('click',e=>{
  const item=items.find(x=>x.id===(t.dataset.lab||t.dataset.project))
  if(item)openModal({type:isLab?'lab':'project',items,item})
 })
+const domains=[
+ ['Routing','M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4','IPv4 / IPv6|OSPF|BGP|Static routing'],
+ ['Switching','M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5','VLANs|STP / RSTP|EtherChannel|802.1Q'],
+ ['Network services','M3 3h18v7H3zM3 14h18v7H3zM6 6h2M6 17h2','DHCP|DNS|NAT / PAT|HSRP / VRRP'],
+ ['Diagnostics','M3 3h18v18H3zM6 8l4 4-4 4m7 0h5','Wireshark|Cisco IOS|GNS3|Packet Tracer']
+]
+$('.domains').innerHTML=domains.map(([title,path,terms])=>'<div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="'+path+'"/></svg><h3>'+title+'</h3><div>'+terms.split('|').map(t=>'<span>'+t+'</span>').join('')+'</div></div>').join('')
+const anchors=[...navigation.children]
+function updateCurrent(){
+ const active=scrollY+innerHeight>=document.documentElement.scrollHeight-4?anchors.at(-1):anchors.filter(a=>$(a.hash).getBoundingClientRect().top<=118).pop()||anchors[0]
+ for(const a of anchors)if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
+}
+updateCurrent()
+addEventListener('scroll',updateCurrent,{passive:true})
+addEventListener('resize',updateCurrent)
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navigation.classList.contains('shown')){navigation.onclick();menu.focus()}})
+document.addEventListener('click',e=>{if(!e.target.closest('.mast'))navigation.onclick()})
+
 bindModal()
 
 
