@@ -340,7 +340,7 @@ const paths={external:'M5 19L19 5M6 5h13v13',down:'M12 3v17m-7-7 7 7 7-7',mail:'
 const icon=k=>'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
 document.querySelectorAll('.resume').forEach(a=>a.href=profile.resume.file)
-$('#resumeFile').href='https://drive.google.com/uc?export=download&id='+profile.resume.file.split('/d/')[1].split('/')[0]
+$('#resumeFile').href=profile.resume.file
 $('#compose').href='mailto:'+profile.email
 $('#linkedin').href=profile.linkedin
 $('#copyMail').onclick=async e=>{
