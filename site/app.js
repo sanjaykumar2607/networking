@@ -57,40 +57,205 @@ function caseFrame(state,idx){
 }
 
 function labModalHTML(){return '<div id="tabs"></div><div id="labDetail"></div>'}
-  const labPhotos={
+const labPhotos={
   "enterprise-switching": [
-    "https://drive.google.com/file/d/1w6Htkk5zW512iqTgOv_n3f54GOB1jUoL/view?usp=drivesdk",
-    "VLAN 10 & 20 · Switch trunk diagram"
+    [
+      "1w6Htkk5zW512iqTgOv_n3f54GOB1jUoL",
+      "Trunk link · VLANs 10 and 20"
+    ],
+    [
+      "1JdOrgxUAMm6nitsiLewNcxpdmgSeuhII",
+      "Access switch · Two hosts on one subnet"
+    ],
+    [
+      "1qIqX9GfaFAdRUcTngLkrwFFdl7Od0L--",
+      "GNS3 · LAN traffic in Wireshark"
+    ]
   ],
   "vlan-trunking-intervlan": [
-    "https://drive.google.com/file/d/1w6Htkk5zW512iqTgOv_n3f54GOB1jUoL/view?usp=drivesdk",
-    "VLAN 10 & 20 · Switch trunk diagram"
+    [
+      "1w6Htkk5zW512iqTgOv_n3f54GOB1jUoL",
+      "Trunk link · VLANs 10 and 20"
+    ],
+    [
+      "1JdOrgxUAMm6nitsiLewNcxpdmgSeuhII",
+      "Access switch · Two hosts on one subnet"
+    ]
   ],
   "multi-area-ospf": [
-    "https://drive.google.com/file/d/1kBzKcAWLtNT5VcChh8mK5PtXwCje4pJi/view?usp=drivesdk",
-    "GNS3 · Area 0 backbone and Area 18"
+    [
+      "1kBzKcAWLtNT5VcChh8mK5PtXwCje4pJi",
+      "GNS3 · Backbone and Area 18"
+    ],
+    [
+      "1s4FMAql3eHvzgIcxVsW1D6asV4LDhkZ0",
+      "R1 · Two OSPF neighbors in FULL state"
+    ],
+    [
+      "1PZZT9QduaKjn81Arlxctvb71GHeXWEsj",
+      "OSPF · Multi-area lab layout"
+    ],
+    [
+      "10kBnXz9AIqRHbetP8r7Tn-ezc3P_YHa8",
+      "Client reachability · Ping and traceroute"
+    ],
+    [
+      "18zZle-ExnV7zjRbB97mkX1JxBPJjGfep",
+      "OSPF with BGP edges · AS 100, 200 and 300"
+    ]
   ],
-  "dhcp-ipam": [
-    "https://drive.google.com/file/d/1D3qXkZ38uh5bfpdiz908MsJ3nYE_e0OZ/view?usp=drivesdk",
-    "Wireshark · DHCP Discover through ACK"
-  ],
-  "dhcp-implementation": [
-    "https://drive.google.com/file/d/1D3qXkZ38uh5bfpdiz908MsJ3nYE_e0OZ/view?usp=drivesdk",
-    "Wireshark · DHCP Discover through ACK"
-  ],
-  "wireshark-protocols": [
-    "https://drive.google.com/file/d/1D3qXkZ38uh5bfpdiz908MsJ3nYE_e0OZ/view?usp=drivesdk",
-    "Wireshark · DHCP Discover through ACK"
+  "bgp-connectivity": [
+    [
+      "1LFItP06_vcklH8wnjlkgMuPJ0fX8HsUN",
+      "BGP · Internal and external peers"
+    ],
+    [
+      "18zZle-ExnV7zjRbB97mkX1JxBPJjGfep",
+      "OSPF with BGP edges · AS 100, 200 and 300"
+    ]
   ],
   "static-default-routing": [
-    "https://drive.google.com/file/d/1rio9AMdgYuujQ6otSfendcAu8spdghVH/view?usp=drivesdk",
-    "GNS3 · Static routing and ping test"
+    [
+      "1rio9AMdgYuujQ6otSfendcAu8spdghVH",
+      "Static routing · Multiple paths and ping test"
+    ],
+    [
+      "1xZ7e3dkQmQi_EflYp7gE_MqukW3KOSz8",
+      "GNS3 · Alternate router paths"
+    ]
   ],
   "connectivity-troubleshooting": [
-    "https://drive.google.com/file/d/1rio9AMdgYuujQ6otSfendcAu8spdghVH/view?usp=drivesdk",
-    "GNS3 · Static routing and ping test"
+    [
+      "10kBnXz9AIqRHbetP8r7Tn-ezc3P_YHa8",
+      "Client reachability · Ping and traceroute"
+    ],
+    [
+      "1PhwcGLmr3z-IVKFBdtEXNwqtgNB0Sqs7",
+      "Simulated branch · PC1 address and ping"
+    ],
+    [
+      "1zu8tJ_jeGWL17h7wVkXTYR4EeWhfdhpO",
+      "Simulated branch · PC2 return test"
+    ],
+    [
+      "1rio9AMdgYuujQ6otSfendcAu8spdghVH",
+      "Static routing · Multiple paths and ping test"
+    ]
+  ],
+  "dhcp-ipam": [
+    [
+      "1qh5ytCzyU_ymMAoX_POPlHmZkgdC0-jJ",
+      "IOS · DHCP scope and DNS options"
+    ],
+    [
+      "1Cde8Lesw78p_HPGM_8ic9cYSiSKgFWD5",
+      "DHCP pool · Two leased addresses"
+    ],
+    [
+      "1D3qXkZ38uh5bfpdiz908MsJ3nYE_e0OZ",
+      "PC2 · DHCP Discover through ACK"
+    ],
+    [
+      "1FyWgMwZedPPPdmQggKqFQuul-GDV3fG2",
+      "Wireshark · Client lease and packet details"
+    ]
+  ],
+  "dhcp-implementation": [
+    [
+      "1PhwcGLmr3z-IVKFBdtEXNwqtgNB0Sqs7",
+      "Simulated branch · PC1 address and ping"
+    ],
+    [
+      "1qh5ytCzyU_ymMAoX_POPlHmZkgdC0-jJ",
+      "IOS · DHCP scope and DNS options"
+    ],
+    [
+      "1hSVjnudJVq8xiiJQcrm6tJEZ7Qoh6rCW",
+      "PC1 · Lease negotiation and ARP"
+    ],
+    [
+      "1D3qXkZ38uh5bfpdiz908MsJ3nYE_e0OZ",
+      "PC2 · DHCP Discover through ACK"
+    ],
+    [
+      "1Cde8Lesw78p_HPGM_8ic9cYSiSKgFWD5",
+      "DHCP pool · Two leased addresses"
+    ]
+  ],
+  "wireshark-protocols": [
+    [
+      "1LZS4ephjSci1M9IrKTK-pa0a542yrAoA",
+      "Wireshark · DHCP and ARP"
+    ],
+    [
+      "1FyWgMwZedPPPdmQggKqFQuul-GDV3fG2",
+      "Wireshark · Client lease and packet details"
+    ],
+    [
+      "1qIqX9GfaFAdRUcTngLkrwFFdl7Od0L--",
+      "GNS3 · LAN traffic in Wireshark"
+    ],
+    [
+      "16wBe4mdiq6h1-rObz68CbMIHm6xYfVxX",
+      "Router link · Capture point"
+    ]
+  ],
+  "banking-wan-lan": [
+    [
+      "1uRZrOMPAGqNVZR0sxMQ04K3EwyPx44KE",
+      "Banking lab · LAN segment"
+    ],
+    [
+      "1PhwcGLmr3z-IVKFBdtEXNwqtgNB0Sqs7",
+      "Simulated branch · PC1 address and ping"
+    ],
+    [
+      "1zu8tJ_jeGWL17h7wVkXTYR4EeWhfdhpO",
+      "Simulated branch · PC2 return test"
+    ]
+  ],
+  "campus-network": [
+    [
+      "1w6Htkk5zW512iqTgOv_n3f54GOB1jUoL",
+      "Trunk link · VLANs 10 and 20"
+    ],
+    [
+      "1JdOrgxUAMm6nitsiLewNcxpdmgSeuhII",
+      "Access switch · Two hosts on one subnet"
+    ]
   ]
-};
+}
+;
+function mountGallery(id){
+ const list=labPhotos[id]
+ if(!list)return
+ const wrapper=document.createElement('section')
+ wrapper.className='captures'
+ wrapper.innerHTML='<div class="captureHead"><button class="toggleShots" aria-expanded="true">View Lab Screenshots</button><small>Related training · Google Drive</small></div><div class="drivePanel"><a class="shotLink" target="_blank" rel="noopener noreferrer"><img referrerpolicy="no-referrer" alt=""><span>Open original ↗</span></a><div class="shotBar"><button aria-label="Previous screenshot">←</button><div aria-live="polite"></div><button aria-label="Next screenshot">→</button></div></div>'
+ const [toggle,prev,next]=wrapper.querySelectorAll('button')
+ const link=wrapper.querySelector('a'),img=link.querySelector('img'),panel=wrapper.querySelector('.drivePanel')
+ let pos=0
+ function show(step){
+   pos=(pos+step+list.length)%list.length
+   const [file,title]=list[pos]
+   link.href='https://drive.google.com/file/d/'+file+'/view'
+   img.alt=title
+   img.hidden=false
+   img.onerror=()=>{img.hidden=true}
+   img.src='https://lh3.googleusercontent.com/d/'+file+'=w1400'
+   wrapper.querySelector('.shotBar div').textContent=(pos+1)+' / '+list.length+'  ·  '+title
+ }
+ prev.hidden=next.hidden=list.length<2
+ prev.onclick=()=>show(-1)
+ next.onclick=()=>show(1)
+ toggle.onclick=()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden))}
+ const heading=document.querySelector('#modalBody .studyInner h2')
+ if(heading)heading.after(wrapper)
+ else document.querySelector('#modalBody').prepend(wrapper)
+ show(0)
+}
+
+
   function openModal(state) {
     if (!modalState) lastFocus=document.activeElement;endGuide();modalState = state;
     const { type, item={} } = state;$('#modal').classList.toggle('fullcase',type==='project');
@@ -102,14 +267,7 @@ function labModalHTML(){return '<div id="tabs"></div><div id="labDetail"></div>'
     const project=projects.find(v=>v.id===item?.id)
     if(type==='lab')showLab(item,idx=>openModal({type:'project',item:P.networkingProjects[idx],items:ordered}))
     if(type==='project'&&project)terminal(project)
-    const photo=labPhotos[item.id]
-    if(photo){
-      const [url,label]=photo
-      const block='<aside class="labPhoto"><div><small>RELATED TRAINING IMAGE · GOOGLE DRIVE</small><strong>'+label+'</strong></div><a target="_blank" rel="noopener noreferrer" href="'+url+'">Request access ↗</a></aside>'
-      const heading=document.querySelector('#modalBody h1,#modalBody h2')
-      if(type==='project'&&heading)heading.insertAdjacentHTML('afterend',block)
-      else $('#modalBody').insertAdjacentHTML('afterbegin',block)
-    }
+    mountGallery(item.id)
     $('#modalBody').scrollTop = 0;
     $('#modalBody').querySelector('[data-modal-back]')?.addEventListener('click', () => {
       closeModal();
@@ -173,6 +331,7 @@ const paths={external:'M5 19L19 5M6 5h13v13',down:'M12 3v17m-7-7 7 7 7-7',mail:'
 const icon=k=>'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
 document.querySelectorAll('.resume').forEach(a=>a.href=profile.resume.file)
+$('#resumeFile').href='https://drive.google.com/uc?export=download&id='+profile.resume.file.split('/d/')[1].split('/')[0]
 $('#compose').href='mailto:'+profile.email
 $('#linkedin').href=profile.linkedin
 $('#copyMail').onclick=async e=>{
@@ -240,13 +399,13 @@ function miniature(i){
 
 function card(i){
  const [title,desc,topic]=notes[i]
- return '<button class="caseCard" data-project="'+network[i].id+'"><span class="illustration">'+miniature(i)+'</span><span class="cardBody"><small>'+esc(topic)+'</small><strong>'+esc(title)+'</strong><span>'+esc(desc)+'</span><b>View project '+icon('arrow')+'</b></span></button>'
+ return '<button class="caseCard" data-project="'+network[i].id+'"><span class="illustration">'+miniature(i)+(labPhotos[network[i].id]?'<em class="photoTag">Lab screenshots</em>':'')+'</span><span class="cardBody"><small>'+esc(topic)+'</small><strong>'+esc(title)+'</strong><span>'+esc(desc)+'</span><b>View project '+icon('arrow')+'</b></span></button>'
 }
 $('#featured').innerHTML=pick.map(card).join('')
 $('#remaining').innerHTML=[2,3,6,9].map(card).join('')
 const labTitles=['Static and default routes','OSPF neighbour states','EIGRP route selection','VLANs and trunking','EtherChannel and STP','DHCP lease lifecycle','DNS resolution','Troubleshooting a lost connection','ARP and ICMP in Wireshark','Lab device inventory','Windows event analysis','Security log review']
 function labRow(i){
- return '<button class="exercise" data-lab="'+P.labs[i].id+'"><small>'+String(labOrder.indexOf(i)+1).padStart(2,'0')+'</small><span>'+labTitles[i]+'</span>'+(P.labs[i].status==='completed'?'':'<em>In progress</em>')+icon('external')+'</button>'
+ return '<button class="exercise" data-lab="'+P.labs[i].id+'"><small>'+String(labOrder.indexOf(i)+1).padStart(2,'0')+'</small><span>'+labTitles[i]+(labPhotos[P.labs[i].id]?'<i class="photoCount">'+labPhotos[P.labs[i].id].length+' captures</i>':'')+'</span>'+(P.labs[i].status==='completed'?'':'<em>In progress</em>')+icon('external')+'</button>'
 }
 const chosen=[7,8,1,3,5],labOrder=[...chosen,0,2,4,6,9,10,11]
 $('#labList').innerHTML=chosen.map(labRow).join('')
