@@ -1025,7 +1025,7 @@ window.DETAILS_CORE = {
     "objective": "I designed an MPLS Layer 3 VPN lab with Provider Edge and Customer Edge roles, VRF segmentation and route leaking between VPNs, then checked that customer route tables stayed isolated across a shared provider core.",
     "problem": "A service provider carries traffic for many customers over one physical backbone. If every customer shared one routing table, prefixes could overlap and traffic could leak between organisations.",
     "solution": "I created per-customer VRFs on the PE routers with Route Distinguishers and Route Targets, enabled LDP in the provider core with MPLS on core-facing interfaces, and exchanged VPNv4 routes over MP-BGP between PEs.",
-    "architecture": "CE-1 and CE-2 connect to PE1 and PE2 inside VRF CUSTOMER_A; the P router sits between the PEs. The core runs an IGP plus LDP for label distribution. PE1 and PE2 exchange VPNv4 prefixes over iBGP with extended communities, while customer-facing interfaces stay outside the MPLS core.",
+    "architecture": "CE-1 and CE-2 connect to PE1 and PE2 inside VRF CUSTOMER_A; the P router sits between the PEs. The core runs an IGP plus LDP for label distribution. PE1 and PE2 exchange VPNv4 prefixes over iBGP with extended communities, while customer-facing interfaces stay outside the MPLS core. For shared services, import only the DNS prefix and a scoped return route. Other customer routes remain isolated.",
     "tools": [
       "GNS3",
       "Cisco IOS"
@@ -1146,8 +1146,8 @@ window.DETAILS_CORE = {
   "banking-wan-lan": {
     "objective": "Connect two banking sites over a point-to-point WAN and check reachability in both directions.",
     "problem": "A bank with a head office and a remote branch needs both sites to share addressing and reach each other over a WAN link, while keeping user, server and management traffic logically separated and easy to troubleshoot.",
-    "solution": "The revised design uses specific static routes for remote VLANs instead of pointing two default routes at each other. This avoids bouncing traffic for unknown destinations between the two sites.",
-    "architecture": "The head office uses 192.168.10.0/24 for users and 192.168.11.0/24 for services. The branch uses 192.168.20.0/24 and 192.168.21.0/24. Each router forwards only the remote LAN prefixes to its WAN peer.",
+    "solution": "The branch uses HQ as its single exit. HQ routes the branch LAN summary back to the branch, avoiding reciprocal default routes.",
+    "architecture": "The head office uses 192.168.10.0/24 for users and 192.168.11.0/24 for services. The branch uses 192.168.20.0/24 and 192.168.21.0/24. The branch sends non-local traffic to HQ. HQ has a specific route to the branch and no default route back to it.",
     "tools": [
       "Cisco Packet Tracer",
       "Wireshark"
@@ -1178,9 +1178,9 @@ window.DETAILS_CORE = {
         "cmd": "Sanjay-HO(config)# interface serial0/0/0\nSanjay-HO(config-if)# ip address 10.0.0.1 255.255.255.252\nSanjay-HO(config-if)# clock rate 64000\nSanjay-HO(config-if)# no shutdown"
       },
       {
-        "title": "Route remote LANs explicitly",
-        "text": "Each site has a return route for both remote VLANs. The two /24 networks at each site share one /23 summary.",
-        "cmd": "Sanjay-HO(config)# ip route 192.168.20.0 255.255.254.0 10.0.0.2\nBR-RTR(config)# ip route 192.168.10.0 255.255.254.0 10.0.0.1"
+        "title": "Set the branch default and HQ return route",
+        "text": "The branch uses 10.0.0.1 as its default next hop. HQ uses the 192.168.20.0/23 summary via 10.0.0.2.",
+        "cmd": "Sanjay-HO(config)# ip route 192.168.20.0 255.255.254.0 10.0.0.2\nBR-RTR(config)# ip route 0.0.0.0 0.0.0.0 10.0.0.1"
       },
       {
         "title": "Verified reachability",
@@ -1213,7 +1213,7 @@ window.DETAILS_CORE = {
       ]
     },
     "verification": [
-      "Check that the remote /23 summary points to the WAN peer at each end.",
+      "Verify the branch default route and the HQ return route for 192.168.20.0/23.",
       "DHCP-assigned clients received addresses in the correct site subnet.",
       "Ping between a head-office PC and a branch PC succeeded end to end.",
       "Traceroute showed the path crossing the serial WAN link exactly as planned.",

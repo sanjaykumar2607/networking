@@ -25,8 +25,8 @@ function projectModalHTML(p,items){
  const checks=arr=>'<div class="criteria">'+arr.map(t=>'<p><span>'+(planned?'○':'✓')+'</span>'+esc(t)+'</p>').join('')+'</div>'
  const pills=a=>'<div class="tech">'+[...new Set(a.filter(Boolean))].map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'
  const ids=atlas[p.id][0].split(/[|,]/).length
- const primaryTags=p.id==='banking-wan-lan'?['VLANs','DHCP','Static routing','WAN']:p.technologies||d.tools;const tags=[...primaryTags,...(d.protocols||[]),...(d.tools||[])].filter(t=>p.id!=='banking-wan-lan'||!/default routing/i.test(t))
- let html='<div class="studyInner"><div class="series">Project '+serial+' · '+esc(group)+'</div><h2>'+esc(p.title)+'</h2><div class="meta">'+(p.id==='multi-area-ospf'?'':'')+'<span>Category · '+esc(meta)+'</span><span>'+ids+(academic?' workflow stages':' topology nodes')+'</span><span class="'+(planned?'planned':'complete')+'">'+(planned?'Planned design':'Completed')+'</span></div>'+'<p class="caseLead">'+esc(notes[network.indexOf(p)][1])+'</p>'
+ const primaryTags=p.technologies||d.tools;const tags=[...primaryTags,...(d.protocols||[]),...(d.tools||[])]
+ let html='<div class="studyInner"><div class="series">Project '+serial+' · '+esc(group)+'</div><h2>'+esc(p.title)+'</h2><div class="meta">'+(p.id==='multi-area-ospf'?'':'')+'<span>Category · '+esc(meta)+'</span><span>'+ids+(academic?' workflow stages':' topology nodes')+'</span><span class="'+(planned?'planned':'complete')+'">'+(planned?'Planned design':'Completed')+'</span></div>'+'<p class="caseLead">'+esc(descriptions[network.indexOf(p)])+'</p>'
  html+=section(academic?'Model Workflow':'Network Topology','<div id="atlas"></div><p class="caption">Illustrative '+(academic?'model pipeline':'topology')+' · '+(planned?'Proposed design. Testing is pending.':'Animated paths explain the design. They are not live captures.')+'</p>')
  html+=section('Tools Used',pills(d.tools))
  html+=section('Project Objective',prose(d.objective))
@@ -313,19 +313,28 @@ function mountGallery(id){
   }
 
   
-const profile=P.profile,network=P.networkingProjects.filter(p=>p.status==='completed')
-const pick=[0,1,2,3,4,5],ordered=[...pick,6,7,8,9].map(i=>network[i])
-const notes=[
-['DHCP address management','Traced the four-message lease exchange and checked that dynamic leases stayed clear of static devices.','DHCP · DORA'],
-['Enterprise switching','Separated user and server VLANs, bundled uplinks with LACP and checked trunk membership.','VLAN · STP · LACP'],
-['Three-floor campus network','Connected each floor to two distribution routers and tested an alternate uplink.','Campus · OSPF'],
-['Internet access with NAT','Matched private hosts to translated addresses and checked return traffic.','NAT · PAT'],
-['Multi-area OSPF','Connected two user networks across Area 0 and verified inter-area routes in the routing table.','OSPF · LSDB'],
-['Gateway failover','Tested how a standby router takes over when the primary gateway loses its uplink.','HSRP · VRRP'],
-['IPv4 and IPv6 dual stack','Checked both address families independently across the same routed links.','IPv4 · IPv6'],
-['BGP peering','Exchanged prefixes between two autonomous systems and checked the selected next hop.','eBGP · AS path'],
-['MPLS Layer 3 VPN','Traced customer traffic across a shared provider core using VRFs and label switching.','MPLS · VRF'],
-['Banking WAN and LAN','Linked the branch and head office across a simulated WAN and checked both directions.','WAN · VLAN']
+const profile=P.profile,network=P.networkingProjects
+const pick=[0,1,2,3,4,5],ordered=network
+const descriptions=[
+  "Automated IPv4 address allocation and traced the DHCP lease lifecycle from Discover to ACK in Wireshark.",
+  "Segmented users and servers with VLANs, configured trunks and inter-VLAN routing, and tested redundant links with STP and EtherChannel.",
+  "Connected three floors through access and distribution switches, then tested inter-VLAN routing and alternate paths with OSPF.",
+  "Compared static NAT, dynamic NAT and PAT by following private addresses and ports across the internet edge.",
+  "Verified OSPF adjacencies, inspected the link-state database and traced how routes crossed the backbone between areas.",
+  "Tested HSRP and VRRP gateway failover and checked how hosts retained their virtual gateway during an outage.",
+  "Ran IPv4 and IPv6 side by side and verified neighbour discovery, addressing and end-to-end connectivity.",
+  "Established eBGP peering, exchanged prefixes and inspected how the AS path influenced route selection.",
+  "Designed a provider core with MPLS labels, separate customer VRFs and selective route sharing for common services.",
+  "Linked head-office and branch VLANs across a routed WAN, using DHCP for clients and a default route at the branch.",
+  "Plan standard and extended ACLs to separate user, management and server traffic. Check permitted and denied flows at the boundary.",
+  "Design a site-to-site tunnel between two gateways. Verify IKE negotiation, encrypted traffic and return connectivity.",
+  "Place public web services in a DMZ and define firewall rules for internet, DMZ and internal traffic.",
+  "Collect SNMP health metrics and centralise syslog events. Correlate interface changes with alerts in Zabbix.",
+  "Use Python and Ansible to validate inventory, review configuration changes and compare device state before and after deployment.",
+  "Design controller-managed access points with separate corporate and guest networks. Test roaming and guest isolation.",
+  "Plan public and private subnets across two availability zones, including route tables, NAT gateways and security groups.",
+  "Classify and mark voice and data traffic. Compare queue behaviour, delay and packet loss under WAN congestion.",
+  "Separate voice and data VLANs, trace SIP registration and call setup, then verify RTP delivery and voice priority."
 ]
 const paths={external:'M5 19L19 5M6 5h13v13',down:'M12 3v17m-7-7 7 7 7-7',mail:'M2 5h20v14H2z M2 6l10 7L22 6',arrow:'M3 12h17m-7-7 7 7-7 7'}
 const icon=k=>'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'
@@ -393,20 +402,38 @@ function miniature(i){
  ;['CE1','PE1','P','PE2','CE2'].forEach((t,j)=>{art+=router(36+j*72,81,j===0||j===4?0:2)+text(36+j*72,120,t,1)});break
  case 9:
  art=box(14,25,94,115,0)+box(252,25,94,115,1)+text(61,48,'HQ')+text(299,48,'BRANCH',1)+line('M62 115V79H299V115',0)+router(62,79)+router(299,79,1)+sw(62,116)+sw(299,116,1)+panel(136,65,88,'WAN',2);break
+ default:{
+   const [layout,...steps]=atlas[network[i].id]
+   const cols=layout.split('|')
+   const nodes=cols.flatMap((col,k)=>col.split(',').map((name,j,group)=>({x:23+314*k/(cols.length-1),y:80+(j-(group.length-1)/2)*34})))
+   const edges=new Set()
+   for(const row of steps)for(const route of row.split(':')[1].trim().split(',')){
+    for(let j=1;j<route.length;j++)edges.add([route[j-1],route[j]].sort().join(''))
+   }
+   art=text(180,20,['ACL boundary','Site-to-site tunnel','Firewall zones','Telemetry','Inventory workflow','Controller & access points','Two availability zones','WAN queues','Voice & data'][i-10],1)
+   for(const pair of edges){
+     const [u,v]=[...pair].map(x=>nodes[x.charCodeAt(0)-65])
+     art+=line('M'+u.x+' '+u.y+' L'+v.x+' '+v.y,1)
+   }
+   nodes.forEach(({x,y},j)=>art+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="#102542" stroke="'+palette[j%3]+'" stroke-width="2"/>')
+   art+=text(180,147,steps.map(s=>s.split(':')[0]).slice(0,3).join(' · '),0,10)
+ }
  }
  return '<svg class="mini" viewBox="0 0 360 160" aria-hidden="true">'+art+'</svg>'
 }
 
-const categories=['Network Services','Switching','Campus Design','NAT / PAT','Dynamic Routing','High Availability','IPv6','BGP','MPLS','WAN / LAN','Access Control','VPN','Network Security','Monitoring','Automation','Wireless LAN','Cloud Networking','Quality of Service','Voice over IP']
-const symbols=[3,2,0,1,1,2,0,1,2,3]
+const categories=['Network Services','Switching','Campus Design','NAT / PAT','Dynamic Routing','High Availability','IPv6','BGP','MPLS / VPN','Enterprise','ACL Security','IPsec VPN','Firewall / DMZ','Monitoring','Automation','Wireless','AWS Cloud','QoS','VoIP']
+const symbols=[3,2,0,1,1,2,0,1,2,3,3,1,2,0,3,0,2,1,0]
 function card(i){
- const p=network[i], tags=i===9?['WAN','VLAN','DHCP','Static routing']:p.technologies.slice(0,4)
- const level=P.networkingLevels.find(l=>l.level===p.level).name
+ const p=network[i], tags=p.technologies.slice(0,4)
+ const level=P.networkingLevels.find(l=>l.level===p.level)?.name
+ const planned=p.status==='planned'
  const mark='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><path d="'+['M9 2h6v6H9zM12 8v5M5 16v-3h14v3M2 16h6v6H2zM16 16h6v6h-6z','M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4','M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5','M3 3h18v7H3zM3 14h18v7H3zM6 6h2M6 17h2'][symbols[i]]+'"/></svg>'
- return '<button class="caseCard" data-project="'+p.id+'"><span class="caseTop">'+mark+'<small>'+categories[i]+'</small></span><strong class="caseName">'+esc(p.title)+'</strong><span class="caseText">'+esc(notes[i][1])+'</span><span class="caseTags">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</span><span class="illustration">'+miniature(i)+'</span><span class="caseLevel">Completed · Level '+p.level+' · '+esc(level)+'</span><span class="caseLink">View Details ↗ </span></button>'
+ return '<button class="caseCard" data-project="'+p.id+'"><span class="caseTop">'+mark+'<small>'+categories[i]+'</small></span><strong class="caseName">'+esc(p.title)+'</strong><span class="caseText">'+esc(descriptions[i])+'</span><span class="caseTags">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</span><span class="illustration">'+miniature(i)+'</span><span class="caseLevel'+(planned?' practice':'')+'">'+(planned?'Planned · Networking Project':'Completed · Level '+p.level+' · '+esc(level))+'</span><span class="caseLink">View Details ↗ </span></button>'
 }
 $('#featured').innerHTML=pick.map(card).join('')
 $('#remaining').innerHTML=[6,7,8,9].map(card).join('')
+$('#plannedList').innerHTML=network.map((p,i)=>p.status==='planned'?card(i):'').join('')
 const labTitles=['Static and default routes','OSPF neighbour states','EIGRP route selection','VLANs and trunking','EtherChannel and STP','DHCP lease lifecycle','DNS resolution','Troubleshooting a lost connection','ARP and ICMP in Wireshark','Lab device inventory','Windows event analysis','Security log review']
 const labOrder=[7,8,1,3,5,0,2,4,6,9,10,11]
 function labRow(i){

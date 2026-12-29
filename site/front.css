@@ -561,3 +561,10 @@ body .mast #navigation a[aria-current]::after{display:none}
 .day body .mast{background:#e8f1fbf7!important}
 @media(prefers-reduced-motion:reduce){.mast #navigation::before,.mast #navigation a{transition:none}}
 .day body .mast #navigation a[aria-current]{background:transparent;color:#071428}
+
+#projects .practice:before{background:#efbd76;box-shadow:none}
+.planHead{text-align:center;margin:48px auto 25px;font-size:24px}
+#modal .captures .shotLink img{display:block;object-fit:contain;object-position:center;height:clamp(190px,42vh,480px);width:100%;margin:0 auto 10px}
+#modal .captures .shotLink img[hidden]{display:none}
+#modal .captures .shotBar{display:grid;grid-template-columns:auto 1fr auto;align-items:center}
+@media(max-width:600px){#modal .captures .shotLink img{height:clamp(170px,53vw,310px)}}
