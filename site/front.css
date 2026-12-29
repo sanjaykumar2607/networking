@@ -545,3 +545,7 @@ body .mast{width:min(94%,1020px)}
 #main .other[open]>summary{display:none}
 #main .other[open]>.cases{margin-top:0;padding-top:0}
 @media(max-width:600px){#contact .mailGroup{grid-column:1/-1}#contact .mailGroup #compose{flex:1}#contact .mailGroup #copyMail{width:auto;padding:0 18px}#home .lead h1{font-size:11.6vw}}
+#home .lead h1{font-size:min(10.4vw,clamp(46px,6vw,92px))}
+#home .heroRole{font-size:clamp(22px,2.55vw,37px)}
+#home .brief{font-size:clamp(15px,1.16vw,17px);max-width:54ch}
+
