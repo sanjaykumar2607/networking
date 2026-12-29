@@ -428,3 +428,14 @@ main>section .kicker:before{display:none!important}
 #labDetail #console{margin:0;display:block}
 @media(max-width:1000px){#labs .cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.profile,#modal #labDetail #story{grid-template-columns:1fr;gap:18px}#labs .cases{grid-template-columns:1fr}#labs .labTile{padding:18px}#modal #labDetail .star{padding:14px;gap:10px}}
+
+#skills .glyph{display:inline-grid;place-items:center;flex:none;color:#23caff;width:17px;height:17px;font:normal 15px/1 Arial}
+#skills .glyph.orange{color:#ffa032}
+#skills .glyph.purple{color:#b395ff}
+#skills .glyph.green{color:#38dbbc}
+#skills .glyph:is(.windows,.cisco,.splunk,.fin,.eye){color:#a6bfdb}
+#skills .glyph:is(.cisco,.splunk){width:27px}
+#main #skills .domains>div:nth-child(n) .glyph svg{display:block;width:100%;height:100%;color:inherit;background:none;padding:0;border:0;border-radius:0}
+#main #skills .domains>div:nth-child(n)>.glyph{width:52px;height:52px;background:#10283a;border:1px solid #1d546d;border-radius:16px;padding:13px}
+#main #skills .domains>div:nth-child(n) span{max-width:100%;font-size:13px;padding:8px 11px;gap:8px;border-radius:8px;color:#a9c0de}
+#main #skills .domains>div:nth-child(n){min-width:0}

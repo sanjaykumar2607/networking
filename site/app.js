@@ -444,8 +444,40 @@ const shapes={
  radar:'M12 2a10 10 0 1 0 10 10M12 7a5 5 0 1 0 5 5M12 12 21 3',
  windows:'M3 4l8-1v8H3zM14 3l7-1v9h-7zM3 14h8v7l-8-1zM14 14h7v8l-7-1z'}
 const symbol=(name,size=16)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="'+shapes[name]+'"/></svg>'
-const marks={'OSI Model':'layers','TCP/IP':'arrows','IPv4 & IPv6':'globe',Subnetting:'grid','LAN/WAN':'network','Static Routing':'turn','Default Routing':'turn',OSPF:'route','Multi-Area OSPF':'network','EIGRP & BGP basics':'route',VLANs:'layers',Trunking:'link','Inter-VLAN Routing':'route','STP/RSTP':'branch',EtherChannel:'link','LACP / PAgP':'link',DNS:'globe',DHCP:'server','NAT / PAT':'arrows',ARP:'log',ICMP:'radar','HSRP / VRRP':'shield',GNS3:'monitor','Cisco Packet Tracer':'network',Wireshark:'wave','Ping & traceroute':'radar',Splunk:'terminal',Sysmon:'log',Windows:'windows',Linux:'terminal','Cisco IOS':'server'}
-$('.domains').innerHTML=domains.map(([title,path,terms],i)=>'<div>'+symbol(['network','route','layers','server','terminal','monitor'][i],24)+'<h3>'+title+'</h3><div>'+terms.split('|').map(t=>'<span>'+symbol(marks[t])+t+'</span>').join('')+'</div></div>').join('')
+Object.assign(shapes,{
+ buildings:'M2 21V9h6v12M8 21V3h10v18M18 13h4v8H2M11 7h4m-4 4h4m-4 4h4m-4 4h4',
+ ospf:'M6 12l5-6m-4 7 10-2m-3 7 4-5M6 13a2 2 0 1 1-4 0 2 2 0 1 1 4 0M14 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M22 11a2 2 0 1 1-4 0 2 2 0 1 1 4 0M15 19a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ bolt:'M14 2 4 14h7l-1 8 10-12h-7z',
+ trunk:'M6 7v14M6 10l8 7M9 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M20 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ fin:'M2 3h20v18H2zM3 16h4q2-9 11-10-5 5-1 10h5',
+ port:'M3 5h18v13h-5v3H8v-3H3zM7 6v5m3-5v5m4-5v5m3-5v5',
+ eye:'M1 12Q12 0 23 12 12 24 1 12ZM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ dhcp:'M3 9V3h18v6H3zM12 9v5M4 18v-4h16v4M2 18h4v3H2zM18 18h4v3h-4zM6 6h3'
+})
+domains[0][2]='OSI Model|TCP/IP|IPv4 Addressing|IPv6|Subnetting|LAN/WAN'
+domains[1][2]='Static Routing|Default Routing|OSPF|Multi-Area OSPF|Basic EIGRP and BGP concepts'
+domains[4][0]='Tools'
+domains[4][2]='GNS3|Cisco Packet Tracer|Wireshark|Nmap|Splunk|Sysmon|Ping & traceroute'
+domains[5][2]='Windows|Linux|RHEL fundamentals|Cisco IOS'
+const marks=[
+ 'layers arrows network globe grid buildings',
+ 'turn turn ospf ospf bolt',
+ 'layers trunk route branch link link',
+ 'globe dhcp arrows port radar shield',
+ 'desktop cisco fin eye splunk windows radar',
+ 'windows penguin penguin server'
+]
+const special={
+ desktop:'🖥️',penguin:'🐧',
+ windows:'<svg viewBox="0 0 18 18" fill="currentColor"><path d="M1 1h7v7H1zM10 1h7v7h-7zM1 10h7v7H1zM10 10h7v7h-7z"/></svg>',
+ cisco:'<svg viewBox="0 0 32 22"><path stroke="currentColor" stroke-width="2" d="M2 7v4M6 4v7M10 1v11M14 5v6M18 5v6M22 1v11M26 4v7M30 7v4"/><text x="16" y="21" fill="currentColor" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9">CISCO</text></svg>',
+ splunk:'<svg viewBox="0 0 42 20"><text x="0" y="15" fill="currentColor" font-family="Arial" font-weight="bold" font-size="11">splunk&gt;</text></svg>'
+}
+function skillIcon(key){
+ const tone=['turn','bolt','trunk','route','ospf','arrows'].includes(key)?'orange':['terminal','globe','dhcp','port'].includes(key)?'purple':key==='radar'?'green':'cyan'
+ return '<i class="glyph '+tone+' '+key+'" aria-hidden="true">'+(special[key]||symbol(key))+'</i>'
+}
+$('.domains').innerHTML=domains.map(([title,path,terms],i)=>'<div>'+skillIcon(['network','route','layers','server','terminal','monitor'][i])+'<h3>'+title+'</h3><div>'+terms.split('|').map((t,j)=>'<span>'+skillIcon(marks[i].split(' ')[j])+t+'</span>').join('')+'</div></div>').join('')
 
 $('#labList').innerHTML=labOrder.slice(0,6).map(labRow).join('')
 $('#otherLabs').innerHTML=labOrder.slice(6).map(labRow).join('')
