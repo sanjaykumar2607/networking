@@ -379,7 +379,7 @@
   const profile = P.profile,
     network = P.networkingProjects;
   const pick = [0, 1, 2, 3, 4, 5, 6, 7, 8],
-    ordered = network;
+    ordered = network.filter((project) => project.status !== "planned");
   const descriptions = [
     "Automated IPv4 address allocation and traced the DHCP lease lifecycle from Discover to ACK in Wireshark.",
     "Segmented users and servers with VLANs, configured trunks and inter-VLAN routing, and tested redundant links with STP and EtherChannel.",
