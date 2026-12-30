@@ -4,7 +4,13 @@
 
 I build simulated campus and branch networks in GNS3 and Cisco Packet Tracer. To check how a network behaves, I compare Cisco IOS routing tables and interface states with the packets a client actually sends and receives.
 
-**10 completed simulations** · **12 lab exercises** · **9 planned projects**
+**10 completed simulations** · **12 lab exercises**
+
+[Labs](https://sanjaykumar2607.github.io/networkportfolio/#labs) · [Certifications and training](https://sanjaykumar2607.github.io/networkportfolio/#courses) · [Main portfolio](https://sanjaykumar2607.github.io/)
+
+## DHCP lab evidence
+
+Follow the same check across the [IOS pool](https://drive.google.com/file/d/1Cde8Lesw78p_HPGM_8ic9cYSiSKgFWD5/view), [client exchange](https://drive.google.com/file/d/1D3qXkZ38uh5bfpdiz908MsJ3nYE_e0OZ/view) and [Wireshark packet details](https://drive.google.com/file/d/1FyWgMwZedPPPdmQggKqFQuul-GDV3fG2/view). Compare the address in the ACK with the router lease and the client configuration.
 
 ## Selected projects
 
@@ -16,11 +22,11 @@ I build simulated campus and branch networks in GNS3 and Cisco Packet Tracer. To
 | Gateway redundancy | Checked HSRP and VRRP role changes during failover | Client connectivity through the virtual gateway |
 | Banking WAN/LAN | Traced traffic from branch LANs to the head office | Default routes and hop-by-hop reachability |
 
-Open **Projects** and select **View Details** to explore the topology and verification steps. **View All Projects** expands the first nine cards into the complete catalog. Planned work is labeled separately. Animated diagrams and example CLI output illustrate each scenario. Original lab captures appear where available.
+Open **Projects** and select **View Details** to explore the topology and verification steps. **View All Projects** expands the first nine cards into all ten completed simulations. Animated diagrams and example CLI output illustrate each scenario. Original lab captures appear where available.
 
 ## Download and edit
 
-1. [Download the source ZIP](https://github.com/sanjaykumar2607/networking/archive/refs/heads/main.zip) and extract it. Open `networkportfolio-main/index.html` in a browser. No package installation or build step is required.
+1. [Download the source ZIP](https://github.com/sanjaykumar2607/networkportfolio/archive/refs/heads/main.zip) and extract it. Open `networkportfolio-main/index.html` in a browser. No package installation or build step is required.
 2. Open the extracted folder in VS Code or another text editor. Change a heading in `index.html`, save it, then refresh the browser.
 3. For a local web server, run `python -m http.server 8000 --bind 127.0.0.1` from the folder containing `index.html` and visit [localhost:8000](http://localhost:8000).
 
