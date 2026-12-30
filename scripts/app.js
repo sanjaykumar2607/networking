@@ -739,7 +739,6 @@
   }
   $("#featured").innerHTML = pick.map(card).join("");
   $("#remaining").innerHTML = [9].map(card).join("");
-  $("#plannedList").innerHTML = network.map((p, i) => (p.status === "planned" ? card(i) : "")).join("");
   const labTitles = [
     "Static and default routes",
     "OSPF neighbour states",
