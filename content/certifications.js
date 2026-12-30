@@ -1,14 +1,4 @@
-/* Centralized credentials data source — 15 certificates.
-   Titles, issuers, dates and credential IDs are taken verbatim from the
-   supplied certificate documents and the approved categorization.
-
-   Documents are NOT stored in the repository. Each card's `drive` field
-   holds a Google Drive URL that opens in a new tab when the user clicks
-   "View Credential".
-   >>> TODO: replace the placeholder https://drive.google.com/ below with
-   your real Drive link(s) — one folder for all, or one link per card —
-   shared as "Anyone with the link can view". <<<
-   Issuer logos are hosted locally in assets/images/cert-logos/. */
+/* Show a verification link only when the issuer URL is known. */
 window.CERTIFICATES = [
   /* ---------------------- CLOUD & AWS (3) ---------------------- */
   {
@@ -19,7 +9,6 @@ window.CERTIFICATES = [
     issued: "28 Apr 2023",
     credentialId: "credly.com/go/BG5zTeap",
     logo: "assets/images/cert-logos/aws.png",
-    drive: "https://drive.google.com/",
     verifyUrl: "https://www.credly.com/go/BG5zTeap",
   },
   {
@@ -30,7 +19,6 @@ window.CERTIFICATES = [
     issued: "01 Apr 2023",
     credentialId: "credly.com/go/8dLGSgaC",
     logo: "assets/images/cert-logos/aws.png",
-    drive: "https://drive.google.com/",
     verifyUrl: "https://www.credly.com/go/8dLGSgaC",
   },
   {
@@ -41,7 +29,6 @@ window.CERTIFICATES = [
     issued: "",
     credentialId: "",
     logo: "assets/images/cert-logos/aws.png",
-    drive: "https://drive.google.com/",
     verifyUrl: "",
   },
 
@@ -54,7 +41,6 @@ window.CERTIFICATES = [
     issued: "",
     credentialId: "",
     logo: "assets/images/cert-logos/simplilearn.png",
-    drive: "https://drive.google.com/",
     verifyUrl: "",
   },
   {
@@ -65,7 +51,6 @@ window.CERTIFICATES = [
     issued: "11 Oct 2025",
     credentialId: "9147271",
     logo: "assets/images/cert-logos/simplilearn.png",
-    drive: "https://drive.google.com/",
     verifyUrl: "",
   },
 
@@ -78,7 +63,6 @@ window.CERTIFICATES = [
     issued: "31 Aug 2025",
     credentialId: "",
     logo: "assets/images/cert-logos/cisco.png",
-    drive: "https://drive.google.com/",
     verifyUrl: "",
   },
   {
@@ -89,7 +73,6 @@ window.CERTIFICATES = [
     issued: "21 May 2026",
     credentialId: "1887-4293-5386-3645",
     logo: "assets/images/cert-logos/hackfix.png",
-    drive: "https://drive.google.com/",
     verifyUrl: "",
   },
   {
@@ -100,7 +83,6 @@ window.CERTIFICATES = [
     issued: "02 Dec 2024",
     credentialId: "IHACK3775",
     logo: "assets/images/cert-logos/ihack.png",
-    drive: "https://drive.google.com/",
     verifyUrl: "",
   },
   {
@@ -111,7 +93,6 @@ window.CERTIFICATES = [
     issued: "06 Feb 2025",
     credentialId: "",
     logo: "assets/images/cert-logos/arcx.png",
-    drive: "https://drive.google.com/",
     verifyUrl: "",
   },
   {
@@ -122,7 +103,6 @@ window.CERTIFICATES = [
     issued: "31 Jan 2025",
     credentialId: "",
     logo: "assets/images/cert-logos/udemy.png",
-    drive: "https://drive.google.com/",
     verifyUrl: "",
   },
   {
@@ -133,7 +113,6 @@ window.CERTIFICATES = [
     issued: "30 Jan 2025",
     credentialId: "",
     logo: "assets/images/cert-logos/udemy.png",
-    drive: "https://drive.google.com/",
     verifyUrl: "",
   },
   {
@@ -144,7 +123,6 @@ window.CERTIFICATES = [
     issued: "20 May 2025",
     credentialId: "",
     logo: "assets/images/cert-logos/udemy.png",
-    drive: "https://drive.google.com/",
     verifyUrl: "",
   },
   {
@@ -155,7 +133,6 @@ window.CERTIFICATES = [
     issued: "30 Jan 2025",
     credentialId: "386078",
     logo: "assets/images/cert-logos/ec-council.png",
-    drive: "https://drive.google.com/",
     verifyUrl: "",
   },
 
@@ -168,7 +145,6 @@ window.CERTIFICATES = [
     issued: "13 Jan 2025",
     credentialId: "",
     logo: "assets/images/cert-logos/tcm.png",
-    drive: "https://drive.google.com/",
     verifyUrl: "",
   },
   {
@@ -179,7 +155,6 @@ window.CERTIFICATES = [
     issued: "24 Feb 2024",
     credentialId: "",
     logo: "assets/images/cert-logos/scaler.png",
-    drive: "https://drive.google.com/",
     verifyUrl: "",
   },
 ];
