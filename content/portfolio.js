@@ -5,7 +5,7 @@ window.PORTFOLIO = {
     role: "Network Engineer | NOC | Routing & Switching | Network Troubleshooting",
     location: "Hyderabad, Telangana, India",
     email: "sanjaykumartummala@gmail.com",
-    github: "",
+    github: "https://github.com/sanjaykumar2607",
     linkedin: "https://www.linkedin.com/in/sanjaykumarcs/",
     aboutParagraphs: [
       "I am a Computer Science graduate focused on network engineering and IT infrastructure. I enjoy understanding how networks communicate, configuring routing and switching environments, and troubleshooting connectivity through hands-on lab practice.",
